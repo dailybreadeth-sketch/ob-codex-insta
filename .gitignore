@@ -1,0 +1,6 @@
+.superpowers/
+.DS_Store
+**/.index/
+**/.claude/settings.local.json
+.env
+**/.env

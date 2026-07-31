@@ -1,7 +1,8 @@
 ---
 title: 레알레알 프로젝트 코어 SSOT 설계
-status: review-requested
+status: approved-design
 initial_approval_on: 2026-07-31
+final_approval_on: 2026-07-31
 revision: 2
 scope:
   - realreal-brand

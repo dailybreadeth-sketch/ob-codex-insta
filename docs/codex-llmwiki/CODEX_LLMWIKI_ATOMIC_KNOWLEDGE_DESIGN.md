@@ -1,4 +1,4 @@
-# Codex LLMwiki 설계도면
+# Codex LLMwiki 공용 원자지식 수집·승격 시스템 설계도면
 
 ## 목적
 

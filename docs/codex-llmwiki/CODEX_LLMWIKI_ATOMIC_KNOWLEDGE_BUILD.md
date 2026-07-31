@@ -1,4 +1,4 @@
-# Codex 구축지시명령서
+# Codex LLMwiki 공용 원자지식 수집·승격 시스템 구축서
 
 ## 사용법
 
@@ -24,7 +24,7 @@
 ```text
 이 저장소에 Codex용 공용 원자노트·SSOT 수집 구조를 구축해.
 
-이 작업의 설계 원본은 `docs/codex-llmwiki/01_DESIGN.md`다. 설계를 다시 논의하거나 장문 계획서를 만들지 말고, 현재 저장소 패턴에 맞춰 한 번에 구현해.
+이 작업의 설계 원본은 `docs/codex-llmwiki/CODEX_LLMWIKI_ATOMIC_KNOWLEDGE_DESIGN.md`다. 설계를 다시 논의하거나 장문 계획서를 만들지 말고, 현재 저장소 패턴에 맞춰 한 번에 구현해.
 
 원칙:
 - Easy · Light · Fast · Visible을 지켜.

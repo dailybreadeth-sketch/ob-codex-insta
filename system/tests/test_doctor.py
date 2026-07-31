@@ -17,6 +17,12 @@ class DoctorTests(unittest.TestCase):
         return root
     def test_quick_doctor_passes_complete_capsule(self) -> None:
         self.assertFalse([item for item in run_doctor(self.make_vault(), "alpha", quick=True) if item.status == "fail"])
+
+    def test_quick_doctor_allows_missing_disposable_index(self) -> None:
+        root = self.make_vault()
+        (root / "projects" / "alpha" / ".index").rmdir()
+        self.assertFalse([item for item in run_doctor(root, "alpha", quick=True) if item.status == "fail"])
+
     def test_doctor_rejects_forbidden_project_sandbox(self) -> None:
         root = self.make_vault(); (root / "projects/alpha/.codex/config.toml").write_text('sandbox_mode = "danger-full-access"\n')
         self.assertTrue(any(item.check == "config" and item.status == "fail" for item in run_doctor(root, "alpha")))

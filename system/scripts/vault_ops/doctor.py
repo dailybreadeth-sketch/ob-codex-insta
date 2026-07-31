@@ -13,7 +13,7 @@ def run_doctor(vault_root: Path, project_id: str | None = None, quick: bool = Fa
     if not (vault_root / ".codex/config.toml").is_file(): results.append(Diagnostic("structure","fail",".codex/config.toml","missing root config"))
     if not project_id: return results
     project=vault_root/"projects"/project_id
-    for name in ("AGENTS.md","PROJECT.md",".codex/config.toml","inbox","ssot","notes","sources","work","outputs","audit",".index"):
+    for name in ("AGENTS.md","PROJECT.md",".codex/config.toml","inbox","ssot","notes","sources","work","outputs","audit"):
         if not (project/name).exists(): results.append(Diagnostic("structure","fail",str(project/name),"missing required path"))
     try: parse_project_manifest(project/"PROJECT.md")
     except (OSError,ValueError) as error: results.append(Diagnostic("metadata","fail",str(project/"PROJECT.md"),str(error)))

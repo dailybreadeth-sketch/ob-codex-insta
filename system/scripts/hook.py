@@ -1,10 +1,13 @@
 """Codex Hook adapter for protected writes and minimal auditing."""
+from datetime import datetime
+import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
 try:
-    from .vault_ops.audit import AuditEvent, ensure_audit_ready
+    from .vault_ops.audit import AuditEvent, append_event, ensure_audit_ready
 except ImportError:
-    from vault_ops.audit import AuditEvent, ensure_audit_ready
+    from vault_ops.audit import AuditEvent, append_event, ensure_audit_ready
 
 PATCH_PATH = re.compile(r"^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$", re.M)
 
@@ -32,4 +35,23 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
 
 def post_tool_use(payload: dict[str, object]) -> AuditEvent:
     targets=",".join(_targets(str((payload.get("tool_input") or {}).get("command", ""))))
-    return AuditEvent("1970-01-01T00:00:00+00:00", Path(str(payload["cwd"])).name, "file.write", f"{payload.get('tool_name')} success {targets}", "success", target=targets)
+    return AuditEvent(datetime.now().astimezone().isoformat(), Path(str(payload["cwd"])).name, "file.write", f"{payload.get('tool_name')} success {targets}", "success", target=targets)
+
+
+def main(arguments: list[str]) -> int:
+    if len(arguments) != 1 or arguments[0] not in {"pre", "post"}:
+        print("usage: hook.py <pre|post>", file=sys.stderr)
+        return 2
+    payload = json.load(sys.stdin)
+    if arguments[0] == "pre":
+        print(json.dumps(pre_tool_use(payload), ensure_ascii=False))
+        return 0
+    event = post_tool_use(payload)
+    vault_root = find_vault_root(str(payload["cwd"]))
+    append_event(vault_root, Path(str(payload["cwd"])), event)
+    print("{}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

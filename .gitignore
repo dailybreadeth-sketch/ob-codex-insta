@@ -14,3 +14,8 @@ venv/
 node_modules/
 dist/
 build/
+
+# Local recovery packages. Keep them on disk, not inside Git history.
+/backups/*.bundle
+/backups/*.tar.gz
+/backups/SHA256SUMS

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+osdn_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ "$#" -lt 1 ]; then
+  echo "usage: ./bin/osdn <project-id> [codex-options]" >&2
+  exit 2
+fi
+project_id=$1
+shift
+python3 "$osdn_root/system/scripts/vault.py" project-check "$project_id"
+if [ "${OSDN_SKIP_DOCTOR:-}" != "1" ]; then
+  python3 "$osdn_root/system/scripts/vault.py" doctor --project "$project_id" --quick
+fi
+exec codex -C "$osdn_root/projects/$project_id" "$@"

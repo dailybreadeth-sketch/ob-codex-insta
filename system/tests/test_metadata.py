@@ -89,6 +89,23 @@ class MetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scope"):
             parse_document(path)
 
+    def test_rejects_atomic_note_without_related_key(self) -> None:
+        path = self.write(
+            "claim--customer-need.md",
+            "---\nid: claim--customer-need\ntype: claim\nstatus: draft\nscope: global\ntitle: Customer need\n"
+            "tags: []\nsources: [\"[[interview-001]]\"]\nconfidence: low\ncreated: 2026-07-31\nupdated: 2026-07-31\n"
+            "---\n# Customer need\n",
+        )
+        with self.assertRaisesRegex(ValueError, "missing related"):
+            parse_document(path)
+
+    def test_atomic_template_states_korean_title_and_body_default(self) -> None:
+        template = Path(__file__).parents[2] / "system/templates/note.md"
+        data, body = parse_frontmatter(template.read_text(encoding="utf-8"))
+        self.assertEqual(data["title"], "__KOREAN_TITLE__")
+        self.assertIn("# __KOREAN_TITLE__", body)
+        self.assertIn("제목과 본문은 한국어를 기본값으로 작성합니다.", body)
+
     def test_rejects_unknown_nested_frontmatter(self) -> None:
         text = "---\ntype: note\nowner:\n  name: person\n---\n# 제목\n"
         with self.assertRaisesRegex(ValueError, "nested mappings"):

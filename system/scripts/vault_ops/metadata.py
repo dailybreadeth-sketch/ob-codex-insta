@@ -149,6 +149,8 @@ def parse_document(path: Path) -> Document:
     created = _string(data, "created", required=is_atomic)
     related = _string_tuple(data, "related")
     if is_atomic:
+        if "related" not in data:
+            raise ValueError("missing related")
         _string(data, "title")
         _string(data, "updated")
         if status not in ATOMIC_STATUSES:

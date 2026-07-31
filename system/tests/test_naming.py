@@ -33,6 +33,11 @@ class NamingTests(unittest.TestCase):
             root / "projects/alpha/notes/claim--customer-need.md",
         )
 
+    def test_rejects_project_scope_for_missing_project(self) -> None:
+        root = self.make_vault()
+        with self.assertRaisesRegex(ValueError, "project scope"):
+            resolve_note_target(root, "project:does-not-exist", "claim--customer-need.md")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,12 +19,14 @@ def validate_atomic_filename(filename: str) -> None:
 
 
 def validate_scope(vault_root: Path, scope: str) -> None:
-    del vault_root
     if scope == "global":
         return
     if not scope.startswith("project:"):
         raise ValueError("scope must be global or project:<project-id>")
-    validate_project_id(scope.removeprefix("project:"))
+    project_id = scope.removeprefix("project:")
+    validate_project_id(project_id)
+    if not (vault_root / "projects" / project_id).is_dir():
+        raise ValueError("project scope must reference an existing project")
 
 
 def resolve_note_target(vault_root: Path, scope: str, filename: str) -> Path:

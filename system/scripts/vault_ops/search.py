@@ -25,6 +25,8 @@ def search_documents(vault_root: Path, project_id: str, query: str, scope: str =
     query_lower = query.lower()
     for path in iter_markdown(roots):
         relative = path.relative_to(vault_root)
+        if not any(part in {"ssot", "notes", "sources", "inbox", "concepts", "entities"} for part in relative.parts):
+            continue
         if relative in seen:
             continue
         seen.add(relative)

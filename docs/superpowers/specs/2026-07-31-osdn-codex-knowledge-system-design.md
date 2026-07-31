@@ -44,7 +44,7 @@ SSOT는 모든 데이터가 반드시 한 파일에 있다는 뜻이 아니다. 
 12. V1 RAG는 파일명, 제목, 태그, Obsidian 링크, `rg` 검색을 사용한다.
 13. 벡터 데이터베이스와 임베딩은 검색 품질 부족이 측정된 뒤 별도 설계한다.
 14. 프로젝트별 안전 설정은 공통 정책을 약화할 수 없다.
-15. 프로젝트별 차이는 `AGENTS.md`, `PROJECT.md`, 전용 Skill로 표현한다.
+15. 프로젝트별 차이는 `AGENTS.md`, `PROJECT.md`, 프로젝트 `.codex/config.toml`, 전용 Skill로 표현한다.
 
 ## 3. 시스템 아키텍처
 
@@ -95,6 +95,8 @@ osdn_codex/
         ├── sources/
         ├── work/
         ├── outputs/
+        ├── .codex/
+        │   └── config.toml
         ├── .agents/
         │   └── skills/
         ├── audit/
@@ -126,6 +128,7 @@ osdn_codex/
 | `/projects/<id>/sources/` | 인터뷰, 문서, URL 등 근거 자료 | 근거 확인 시 |
 | `/projects/<id>/work/` | 코드, 초안, 실제 작업물 | 프로젝트 수행 시 |
 | `/projects/<id>/outputs/` | 검토·전달 가능한 최종 산출물 | 검토·전달 시 |
+| `/projects/<id>/.codex/config.toml` | 프로젝트별 모델·검색·도구 활성화 설정 | 해당 프로젝트에서 Codex 실행 시 |
 | `/projects/<id>/.agents/skills/` | 프로젝트 전용 반복 절차 | 관련 작업에서만 |
 | `/projects/<id>/audit/` | 프로젝트의 의미 있는 상태 변경 | 변경 발생 시 |
 | `/projects/<id>/.index/` | 다시 만들 수 있는 검색 캐시 | 검색 시 |
@@ -149,9 +152,6 @@ active_skills:
   - vault-search
 validation:
   - "./scripts/test"
-codex:
-  cli:
-    web_search: false
 ---
 ```
 
@@ -166,7 +166,7 @@ codex:
 
 장문의 배경, 전체 작업 기록, 긴 절차는 넣지 않는다.
 
-V1에서 기계가 해석하는 프로젝트 설정은 `id`, `status`, `type`, `updated`, `default_search_scope`, `active_skills`, `validation`, `codex.cli.web_search`로 제한한다. `default_search_scope`에 허용되는 값은 `project`뿐이며 전역 검색은 사용자의 실행 중 명시적 요청으로만 활성화한다. `codex.cli.web_search: true`만 CLI의 `--search`로 변환하며 나머지 Codex 런타임 설정은 공통 `.codex/config.toml`과 사용자의 실행 시 선택을 따른다. 정의되지 않은 키는 실행하거나 추측하지 않고 `vault-doctor` 오류로 보고한다.
+V1에서 기계가 해석하는 프로젝트 메타데이터는 `id`, `status`, `type`, `updated`, `default_search_scope`, `active_skills`, `validation`으로 제한한다. `default_search_scope`에 허용되는 값은 `project`뿐이며 전역 검색은 사용자의 실행 중 명시적 요청으로만 활성화한다. Codex 런타임 설정은 `PROJECT.md`에 중복하지 않고 프로젝트 `.codex/config.toml`에 둔다. 정의되지 않은 메타데이터 키는 실행하거나 추측하지 않고 `vault-doctor` 오류로 보고한다.
 
 ### 5.2 프로젝트 `AGENTS.md`
 
@@ -221,21 +221,38 @@ V1 공통 Skill:
 
 프로젝트 전용 Skill은 해당 프로젝트 폴더에만 둔다. 두 개 이상의 프로젝트에서 실제로 반복되고 인터페이스가 안정된 뒤에만 루트 공통 Skill로 승격한다.
 
-### 6.3 `.codex/config.toml`
+### 6.3 루트와 프로젝트 `.codex/config.toml`
 
-볼트 루트의 네이티브 Codex 설정은 공통 불변 안전 규칙만 담당한다.
+Codex는 저장소 루트부터 현재 작업 폴더까지 모든 `.codex/config.toml`을 순서대로 읽으며, 현재 작업 폴더에 가까운 설정을 우선한다. 이 네이티브 계층을 사용하고 별도 설정 변환기를 만들지 않는다.
+
+볼트 루트 설정은 공통 불변 안전 규칙을 담당한다.
 
 - `workspace-write` 기본 sandbox
 - 위험 작업 승인 정책
 - 공통 Hooks
 - 허용된 MCP 서버
 - 안정화된 공통 기능 플래그
+- Codex Memories 비활성화
 
-프로젝트 설정이 공통 sandbox나 승인 정책을 약화할 수 없다.
+프로젝트 설정은 프로젝트별 모델·추론 수준, 웹 검색, Skill 활성화, 루트에 등록된 MCP의 도구 범위를 맞춤화한다.
 
-프로젝트별 지식과 작업 규칙은 사용자 홈의 별도 Codex 프로필에 복사하지 않는다. 볼트 안의 `AGENTS.md`, `PROJECT.md`, Skill이 원본이다.
+- `model`
+- `model_reasoning_effort`
+- `tools.web_search`
+- `skills.config`
+- 루트에 등록된 `mcp_servers.<id>`의 활성화와 도구 allow/deny 목록
 
-Codex CLI 전용 실행 옵션은 `PROJECT.md` 계약에서 명시적으로 허용한 키만 `bin/osdn`이 화이트리스트 방식으로 변환한다. V1에서는 `codex.cli.web_search`만 변환한다. 임의의 쉘 문자열이나 임의의 Codex 설정 키를 실행하지 않는다.
+프로젝트 설정은 다음을 정의하거나 변경할 수 없다.
+
+- `sandbox_mode`, `approval_policy`, `sandbox_workspace_write.*`
+- Hook 정의
+- 새 MCP 서버의 URL, command, 인증, 환경 변수
+- 모델 공급자와 인증
+- telemetry와 사용자 홈 경로
+
+`vault-doctor`는 프로젝트 설정이 이 경계를 넘거나 공통 안전 규칙을 약화하면 실패한다. 프로젝트 로컬 설정과 Hook은 저장소가 Codex에서 신뢰된 경우에만 로딩되므로, 초기 설치 검증에서 trust 상태를 확인한다.
+
+프로젝트별 지식과 작업 규칙은 사용자 홈의 별도 Codex 프로필에 복사하지 않는다. 볼트 안의 `AGENTS.md`, `PROJECT.md`, 프로젝트 `.codex/config.toml`, Skill이 원본이다.
 
 ### 6.4 Hooks
 
@@ -286,7 +303,7 @@ Hook만으로 안전을 보장하지 않는다. sandbox, Codex 승인 정책, �
 
 1. 프로젝트 ID 형식을 검증한다.
 2. 프로젝트 폴더와 필수 파일의 존재를 확인한다.
-3. 허용된 프로젝트 선언만 안전한 CLI 옵션으로 변환한다.
+3. `vault-doctor`의 빠른 프로젝트 진입 검사를 실행한다.
 4. `codex -C projects/project-a ...` 형태로 Codex를 시작한다.
 
 2026-07-31 로컬 검증 환경의 Codex CLI `0.146.0`은 `-C/--cd`, `-c/--config`, `--profile`, `--sandbox`, `--ask-for-approval`을 제공한다. 구현 시 설치된 Codex 버전에서 필요한 옵션과 설정 키를 다시 검증하고, 지원하지 않는 값은 조용히 무시하지 않고 실패시킨다.
@@ -296,8 +313,8 @@ Hook만으로 안전을 보장하지 않는다. sandbox, Codex 승인 정책, �
 - 지식과 절차의 원본은 항상 볼트 안에 있다.
 - 앱과 CLI는 같은 루트·프로젝트 `AGENTS.md`와 Skill을 사용한다.
 - 공통 안전 설정은 루트 `.codex/config.toml`에서 관리한다.
-- CLI 실행기만 필요한 옵션은 `PROJECT.md`의 제한된 선언을 실행기가 적용한다.
-- 앱에서 재현할 수 없는 CLI 전용 동작은 `PROJECT.md`에 명시한다.
+- 프로젝트별 런타임 차이는 프로젝트 `.codex/config.toml`에서 관리한다.
+- 앱과 CLI는 Codex의 동일한 프로젝트 설정 계층을 사용한다.
 - 앱과 CLI가 서로 다른 결론을 내면 승인된 SSOT와 Git 이력을 기준으로 해결한다.
 
 ## 8. Context Ladder와 경량 RAG
@@ -512,6 +529,7 @@ Git은 파일 내용이 실제로 어떻게 바뀌었는지 비교하고 복구�
 
 - 정상 프로젝트 템플릿이 모든 검사를 통과하는 테스트
 - 앱과 CLI 작업 루트에서 루트·프로젝트 지침이 모두 적용되는 스모크 테스트
+- 앱과 CLI 작업 루트에서 루트·프로젝트 `.codex/config.toml`이 계층적으로 적용되는 스모크 테스트
 - 필수 메타데이터 누락을 검출하는 테스트
 - 깨진 링크를 검출하는 테스트
 - 잘못된 JSONL을 검출하는 테스트
@@ -520,13 +538,14 @@ Git은 파일 내용이 실제로 어떻게 바뀌었는지 비교하고 복구�
 - 손상되거나 삭제된 인덱스를 동일하게 재생성하는 테스트
 - 감사 로그 장애 시 쓰기가 차단되는 테스트
 - 비밀값이 로그에서 제거되는 테스트
+- 프로젝트 설정이 sandbox·승인·Hook·새 MCP 정의를 변경하면 실패하는 테스트
 
 ## 15. V1 구축 순서
 
 ### 단계 1: 기초 골격
 
 - 루트 `AGENTS.md`
-- 공통 `.codex/config.toml`
+- 공통 `.codex/config.toml`과 프로젝트 설정 템플릿
 - System, Wiki, Projects 폴더
 - 프로젝트 템플릿
 - 프로젝트 실행기 `bin/osdn`
@@ -561,7 +580,7 @@ Git은 파일 내용이 실제로 어떻게 바뀌었는지 비교하고 복구�
 V1은 다음 조건을 모두 만족하면 완료다.
 
 1. Codex 앱과 CLI 모두 프로젝트 캡슐에서 작업을 시작할 수 있다.
-2. 루트 공통 규칙과 현재 프로젝트 규칙이 함께 적용된다.
+2. 루트 공통 규칙·설정과 현재 프로젝트 규칙·설정이 함께 적용된다.
 3. 다른 프로젝트 지식은 명시적 전역 요청 전에는 검색하지 않는다.
 4. 볼트 전체를 읽지 않고 `PROJECT.md`와 후보 검색으로 필요한 문서를 찾는다.
 5. 답변과 결과에 사용한 주요 SSOT, 노트, 출처 경로가 표시된다.

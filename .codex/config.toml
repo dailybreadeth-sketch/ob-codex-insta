@@ -8,3 +8,17 @@ memories = false
 
 [tools]
 web_search = false
+
+[[hooks.PreToolUse]]
+matcher = "^(Bash|apply_patch)$"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = 'python3 "$(git rev-parse --show-toplevel)/system/scripts/hook.py" pre'
+timeout = 30
+
+[[hooks.PostToolUse]]
+matcher = "^(Bash|apply_patch)$"
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = 'python3 "$(git rev-parse --show-toplevel)/system/scripts/hook.py" post'
+timeout = 30

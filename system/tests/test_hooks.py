@@ -1,0 +1,28 @@
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from system.scripts import hook
+
+
+class HookTests(unittest.TestCase):
+    def test_blocks_direct_ssot_patch(self) -> None:
+        response = hook.pre_tool_use({"cwd": "/vault/projects/alpha", "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Update File: ssot/a.md\n*** End Patch"}})
+        self.assertEqual(response["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_allows_note_patch_when_audit_is_ready(self) -> None:
+        payload = {"cwd": "/vault/projects/alpha", "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Add File: notes/a.md\n*** End Patch"}}
+        with patch.object(hook, "find_vault_root", return_value=Path("/vault")), patch.object(hook, "ensure_audit_ready", return_value=None):
+            self.assertEqual(hook.pre_tool_use(payload), {})
+
+    def test_blocks_write_when_audit_is_unavailable(self) -> None:
+        payload = {"cwd": "/vault/projects/alpha", "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Add File: notes/a.md\n*** End Patch"}}
+        with patch.object(hook, "find_vault_root", return_value=Path("/vault")), patch.object(hook, "ensure_audit_ready", side_effect=OSError("unavailable")):
+            self.assertEqual(hook.pre_tool_use(payload)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_post_uses_paths_not_patch_body(self) -> None:
+        root = Path(tempfile.mkdtemp()); (root / "projects/alpha").mkdir(parents=True)
+        payload = {"cwd": str(root / "projects/alpha"), "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Update File: notes/a.md\n+secret\n*** End Patch"}, "tool_response": {"result": "ok"}}
+        with patch.object(hook, "find_vault_root", return_value=root): event = hook.post_tool_use(payload)
+        self.assertEqual(event.target, "notes/a.md"); self.assertNotIn("secret", event.summary)

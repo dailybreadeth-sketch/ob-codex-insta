@@ -1,11 +1,14 @@
 """Command-line dispatch for deterministic vault operations."""
 
 import argparse
+from datetime import datetime
+import json
 from pathlib import Path
+from pathlib import PurePosixPath
 
 from .config_policy import validate_project_config
 from .doctor import run_doctor
-from .metadata import parse_project_manifest
+from .metadata import parse_document, parse_project_manifest
 from .project import create_project, validate_project_id
 from .search import search_documents
 from .audit import AuditEvent, append_event
@@ -52,10 +55,42 @@ def dispatch(vault_root: Path, arguments: list[str]) -> int:
     if args.command == "promote":
         if args.approval != "user": raise ValueError("promotion requires --approval user")
         project = vault_root / "projects" / args.project
-        source = project / args.source; target = project / args.target
+        source_relative = PurePosixPath(args.source)
+        target_relative = PurePosixPath(args.target)
+        if source_relative.is_absolute() or ".." in source_relative.parts:
+            raise ValueError("source must stay inside the project")
+        if (
+            target_relative.is_absolute()
+            or ".." in target_relative.parts
+            or not target_relative.parts
+            or target_relative.parts[0] != "ssot"
+        ):
+            raise ValueError("target must stay inside the project ssot directory")
+        source = project / source_relative
+        target = project / target_relative
         if not source.is_file(): raise ValueError(f"missing source: {args.source}")
-        text = source.read_text(encoding="utf-8").replace("type: note", "type: ssot").replace("status: draft", "status: approved")
+        document = parse_document(source)
+        if (
+            document.doc_type != "note"
+            or document.status != "draft"
+            or not document.sources
+        ):
+            raise ValueError("promotion requires a draft note with at least one source")
+        source_lines = "\n".join(
+            f"  - {json.dumps(item, ensure_ascii=False)}"
+            for item in document.sources
+        )
+        text = (
+            "---\n"
+            "type: ssot\n"
+            "status: approved\n"
+            f"last_verified: {datetime.now().astimezone().date().isoformat()}\n"
+            "sources:\n"
+            f"{source_lines}\n"
+            "---\n"
+            f"{document.body}"
+        )
         target.parent.mkdir(parents=True, exist_ok=True); target.write_text(text, encoding="utf-8")
-        append_event(vault_root, project, AuditEvent(__import__("datetime").datetime.now().astimezone().isoformat(), args.project, "ssot.update", "approved note promotion", "success", target=args.target, sources=(args.source,), approval="user"))
+        append_event(vault_root, project, AuditEvent(datetime.now().astimezone().isoformat(), args.project, "ssot.update", "approved note promotion", "success", target=args.target, sources=(args.source,), approval="user"))
         print(target.relative_to(vault_root).as_posix()); return 0
     return 2

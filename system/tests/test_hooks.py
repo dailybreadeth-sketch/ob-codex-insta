@@ -23,11 +23,32 @@ class HookTests(unittest.TestCase):
         with patch.object(hook, "find_vault_root", return_value=Path("/vault")), patch.object(hook, "ensure_audit_ready", side_effect=OSError("unavailable")):
             self.assertEqual(hook.pre_tool_use(payload)["hookSpecificOutput"]["permissionDecision"], "deny")
 
+    def test_blocks_bash_write_to_protected_ssot(self) -> None:
+        payload = {
+            "cwd": "/vault/projects/alpha",
+            "tool_name": "Bash",
+            "tool_input": {"command": "cp notes/a.md ssot/a.md"},
+        }
+        response = hook.pre_tool_use(payload)
+        self.assertEqual(
+            response["hookSpecificOutput"]["permissionDecision"],
+            "deny",
+        )
+
     def test_post_uses_paths_not_patch_body(self) -> None:
         root = Path(tempfile.mkdtemp()); (root / "projects/alpha").mkdir(parents=True)
         payload = {"cwd": str(root / "projects/alpha"), "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Update File: notes/a.md\n+secret\n*** End Patch"}, "tool_response": {"result": "ok"}}
         with patch.object(hook, "find_vault_root", return_value=root): event = hook.post_tool_use(payload)
         self.assertEqual(event.target, "notes/a.md"); self.assertNotIn("secret", event.summary)
+
+    def test_post_ignores_read_only_bash(self) -> None:
+        payload = {
+            "cwd": "/vault/projects/alpha",
+            "tool_name": "Bash",
+            "tool_input": {"command": "rg pricing notes"},
+            "tool_response": {"result": "ok"},
+        }
+        self.assertIsNone(hook.post_tool_use(payload))
 
     def test_hook_script_reads_stdin_and_returns_pre_decision(self) -> None:
         root = Path(tempfile.mkdtemp())

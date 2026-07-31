@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator, Sequence
 
+from .naming import ATOMIC_STATUSES, ATOMIC_TYPES
+from .project import validate_project_id
+
 
 @dataclass(frozen=True)
 class Document:
@@ -15,6 +18,11 @@ class Document:
     sources: tuple[str, ...]
     updated: str | None
     last_verified: str | None
+    id: str | None
+    scope: str | None
+    related: tuple[str, ...]
+    confidence: str | None
+    created: str | None
     body: str
 
 
@@ -116,6 +124,17 @@ def _heading(body: str) -> str:
     raise ValueError("document must contain a first-level heading")
 
 
+def _validate_atomic_scope(scope: str) -> None:
+    if scope == "global":
+        return
+    if not scope.startswith("project:"):
+        raise ValueError("scope must be global or project:<project-id>")
+    try:
+        validate_project_id(scope.removeprefix("project:"))
+    except ValueError as error:
+        raise ValueError("scope must be global or project:<project-id>") from error
+
+
 def parse_document(path: Path) -> Document:
     data, body = parse_frontmatter(path.read_text(encoding="utf-8"))
     doc_type = _string(data, "type")
@@ -123,6 +142,20 @@ def parse_document(path: Path) -> Document:
     sources = _string_tuple(data, "sources")
     if doc_type == "ssot" and not sources:
         raise ValueError("ssot requires at least one source")
+    is_atomic = doc_type in ATOMIC_TYPES
+    document_id = _string(data, "id", required=is_atomic)
+    scope = _string(data, "scope", required=is_atomic)
+    confidence = _string(data, "confidence", required=is_atomic)
+    created = _string(data, "created", required=is_atomic)
+    related = _string_tuple(data, "related")
+    if is_atomic:
+        _string(data, "title")
+        _string(data, "updated")
+        if status not in ATOMIC_STATUSES:
+            raise ValueError("atomic status must be draft, verified, disputed, or archived")
+        if not sources:
+            raise ValueError("atomic note requires at least one source")
+        _validate_atomic_scope(scope)
     return Document(
         path=path,
         title=_heading(body),
@@ -132,6 +165,11 @@ def parse_document(path: Path) -> Document:
         sources=sources,
         updated=_string(data, "updated", required=False),
         last_verified=_string(data, "last_verified", required=False),
+        id=document_id,
+        scope=scope,
+        related=related,
+        confidence=confidence,
+        created=created,
         body=body,
     )
 

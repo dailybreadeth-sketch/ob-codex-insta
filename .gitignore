@@ -2,6 +2,8 @@
 .worktrees/
 .DS_Store
 **/.index/
+!system/templates/project/.index/
+!system/templates/project/.index/.gitkeep
 **/.claude/settings.local.json
 .env
 **/.env

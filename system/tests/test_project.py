@@ -24,6 +24,7 @@ class ProjectTests(unittest.TestCase):
         self.assertTrue((project / "AGENTS.md").is_file())
         self.assertTrue((project / ".codex" / "config.toml").is_file())
         self.assertTrue((project / ".agents" / "skills").is_dir())
+        self.assertTrue((project / ".index").is_dir())
         self.assertIn("id: alpha-project", (project / "PROJECT.md").read_text(encoding="utf-8"))
 
     def test_rejects_invalid_or_existing_project_ids(self) -> None:

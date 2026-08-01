@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 왕초보 꿀팁 9선</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            gap: 40px;
+        }
+
+        .card {
+            width: 1080px;
+            height: 1350px;
+            background: linear-gradient(145deg, #ffffff, #f3f6ff);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(100, 100, 255, 0.05), transparent 40%),
+                        radial-gradient(circle at 20% 80%, rgba(255, 100, 200, 0.05), transparent 40%);
+            z-index: 0;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-number {
+            font-size: 300px;
+            font-weight: 800;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 0;
+            line-height: 1;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .title {
+            font-size: 72px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 50px;
+            line-height: 1.3;
+            word-break: keep-all;
+        }
+
+        .title.main {
+            font-size: 96px;
+            background: linear-gradient(135deg, #1e1b4b, #4338ca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .desc {
+            font-size: 42px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 60px;
+            word-break: keep-all;
+        }
+
+        .example-box {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .example-label {
+            position: absolute;
+            top: -25px;
+            left: 50px;
+            background: #10b981;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        .example-label.bad {
+            background: #ef4444;
+        }
+
+        .example-text {
+            font-size: 36px;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 60px;
+            font-size: 28px;
+            color: #94a3b8;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            width: calc(100% - 160px);
+        }
+
+        .highlight {
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        .icon {
+            font-size: 120px;
+            margin-bottom: 40px;
+        }
+        
+        /* Cover specific styles */
+        .cover-card {
+            background: linear-gradient(135deg, #1e1b4b, #4338ca, #312e81);
+            color: white;
+        }
+        .cover-card .title {
+            color: white;
+            font-size: 110px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .cover-card .desc {
+            color: #cbd5e1;
+            font-size: 48px;
+        }
+        
+        /* Outro specific styles */
+        .outro-card {
+            background: linear-gradient(135deg, #ec4899, #f43f5e);
+            color: white;
+        }
+        .outro-card .title {
+            color: white;
+            font-size: 90px;
+        }
+        .outro-card .desc {
+            color: #ffe4e6;
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 커버 -->
+    <div class="card cover-card" id="card-1">
+        <div class="card-content">
+            <div class="icon">🚀</div>
+            <div class="badge" style="background: white; color: #4338ca;">AI 왕초보 가이드</div>
+            <h1 class="title">AI 100% 활용하는<br>프롬프트 작성법</h1>
+            <p class="desc">원하는 답변을 찰떡같이 얻어내는 7가지 비밀</p>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>1 / 9</span>
+        </div>
+    </div>
+
+    <!-- 2. 역할 부여 -->
+    <div class="card" id="card-2">
+        <div class="card-number">01</div>
+        <div class="card-content">
+            <div class="badge">TIP 1</div>
+            <h2 class="title">"넌 이제 전문가야"<br><span class="highlight">역할 부여하기</span></h2>
+            <p class="desc">AI에게 특정 직업이나 페르소나를 주면<br>훨씬 전문적이고 맥락에 맞는 답변을 줍니다.</p>
+            <div style="display: flex; flex-direction: column; gap: 30px; width: 100%;">
+                <div class="example-box">
+                    <div class="example-label bad">❌ Before</div>
+                    <div class="example-text">다이어트 식단 짜줘.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-label">✅ After</div>
+                    <div class="example-text">넌 <b>10년 차 헬스 트레이너 겸 영양사</b>야.<br>직장인을 위한 다이어트 식단을 짜줘.</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>2 / 9</span>
+        </div>
+    </div>
+
+    <!-- 3. 구체적인 지시 -->
+    <div class="card" id="card-3">
+        <div class="card-number">02</div>
+        <div class="card-content">
+            <div class="badge">TIP 2</div>
+            <h2 class="title">뭉뚱그리지 말고<br><span class="highlight">구체적으로 말하기</span></h2>
+            <p class="desc">어떤 형식으로, 분량은 얼마나,<br>어떤 톤으로 작성할지 명확하게 지시하세요.</p>
+            <div style="display: flex; flex-direction: column; gap: 30px; width: 100%;">
+                <div class="example-box">
+                    <div class="example-label bad">❌ Before</div>
+                    <div class="example-text">마케팅 문구 써줘.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-label">✅ After</div>
+                    <div class="example-text">신제품 향수 인스타그램 광고 문구를 써줘.<br><b>분량은 3줄</b>, <b>20대 여성이 좋아할 감성적인 톤</b>으로 적어줘.</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>3 / 9</span>
+        </div>
+    </div>
+
+    <!-- 4. 예시 제공 -->
+    <div class="card" id="card-4">
+        <div class="card-number">03</div>
+        <div class="card-content">
+            <div class="badge">TIP 3</div>
+            <h2 class="title">말로만 하지 말고<br><span class="highlight">예시 보여주기</span></h2>
+            <p class="desc">원하는 결과물의 패턴이나 예시를 함께 입력하면<br>AI가 의도를 훨씬 정확하게 파악합니다.</p>
+            <div class="example-box">
+                <div class="example-label">✅ 좋은 프롬프트 예시</div>
+                <div class="example-text" style="font-size: 30px;">
+                    다음 예시를 참고해서 과일 설명을 적어줘.<br><br>
+                    예시: 사과 - 아삭하고 달콤한 빨간 과일<br>
+                    예시: 바나나 - 부드럽고 든든한 노란 과일<br>
+                    <b>문제: 포도, 수박, 복숭아</b>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>4 / 9</span>
+        </div>
+    </div>
+
+    <!-- 5. 단계별 요청 -->
+    <div class="card" id="card-5">
+        <div class="card-number">04</div>
+        <div class="card-content">
+            <div class="badge">TIP 4</div>
+            <h2 class="title">복잡한 일은 쪼개서<br><span class="highlight">단계별로 요청하기</span></h2>
+            <p class="desc">한 번에 너무 많은 것을 요구하면 품질이 떨어집니다.<br>순서대로 하나씩 요청하세요.</p>
+            <div class="example-box" style="text-align: center;">
+                <div class="example-text" style="font-weight: 600; font-size: 32px;">
+                    1단계: "주제에 맞는 목차를 5개 짜줘"<br>
+                    👇 (답변 확인 후)<br>
+                    2단계: "1번 목차의 내용을 3문단으로 써줘"<br>
+                    👇 (답변 확인 후)<br>
+                    3단계: "이 내용을 표로 정리해줘"
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>5 / 9</span>
+        </div>
+    </div>
+
+    <!-- 6. 출력 형식 지정 -->
+    <div class="card" id="card-6">
+        <div class="card-number">05</div>
+        <div class="card-content">
+            <div class="badge">TIP 5</div>
+            <h2 class="title">보기 좋게 정리해 줘<br><span class="highlight">출력 형식 지정하기</span></h2>
+            <p class="desc">줄글이 아닌 표, 리스트, 마크다운 등<br>원하는 포맷을 지정하면 가독성이 올라갑니다.</p>
+            <div class="example-box">
+                <div class="example-label">✅ 자주 쓰는 형식 옵션</div>
+                <div class="example-text" style="font-size: 32px; line-height: 1.8;">
+                    • <b>표(Table)</b> 형태로 정리해줘.<br>
+                    • <b>글머리 기호(Bullet points)</b>를 사용해줘.<br>
+                    • <b>마크다운(Markdown)</b> 형식으로 작성해줘.<br>
+                    • <b>CSV 포맷</b>으로 변환해줘.
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>6 / 9</span>
+        </div>
+    </div>
+
+    <!-- 7. 피드백 루프 -->
+    <div class="card" id="card-7">
+        <div class="card-number">06</div>
+        <div class="card-content">
+            <div class="badge">TIP 6</div>
+            <h2 class="title">첫 술에 배부를 순 없다<br><span class="highlight">피드백으로 다듬기</span></h2>
+            <p class="desc">첫 답변이 마음에 안 든다면 대화창을 닫지 말고<br>수정 사항을 계속 요구하세요.</p>
+            <div class="example-box" style="text-align: center; border-color: #4f46e5;">
+                <div class="example-text" style="font-weight: 600;">
+                    🗣 "내용이 너무 딱딱해. 더 친근하게 바꿔줘"<br><br>
+                    🗣 "3번 항목에 예시를 하나 더 추가해 줘"<br><br>
+                    🗣 "전문 용어는 빼고 초등학생도 이해하게 써줘"
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>7 / 9</span>
+        </div>
+    </div>
+
+    <!-- 8. 할루시네이션 경고 -->
+    <div class="card" id="card-8">
+        <div class="card-number">07</div>
+        <div class="card-content">
+            <div class="badge" style="background: linear-gradient(135deg, #ef4444, #f97316);">주의사항</div>
+            <h2 class="title">AI의 거짓말(할루시네이션)<br><span class="highlight" style="color: #ef4444;">팩트 체크는 필수!</span></h2>
+            <p class="desc">AI는 모르는 것도 그럴싸하게 꾸며내어 말합니다.<br>중요한 수치, 사실, 인물 정보는 반드시 검증하세요.</p>
+            <div class="example-box">
+                <div class="example-text" style="font-size: 32px; text-align: center;">
+                    💡 <b>꿀팁:</b><br>
+                    "이 정보의 출처를 알려줄래?"<br>
+                    "이 사실이 확실해? 다시 한번 검색해봐"<br>
+                    처럼 AI에게 재검증을 요구할 수도 있습니다.
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>8 / 9</span>
+        </div>
+    </div>
+
+    <!-- 9. 아웃트로 -->
+    <div class="card outro-card" id="card-9">
+        <div class="card-content">
+            <div class="icon">✨</div>
+            <h1 class="title">AI는 요술 램프가 아닌<br>당신의 든든한 '비서'</h1>
+            <p class="desc">좋은 질문이 좋은 답변을 만듭니다.<br>지금 바로 나만의 AI 비서와 대화해보세요!</p>
+            <div style="margin-top: 80px; font-size: 36px; font-weight: 800; background: rgba(255,255,255,0.2); padding: 20px 40px; border-radius: 50px;">
+                저장하고 필요할 때 꺼내보기 💾
+            </div>
+        </div>
+        <div class="footer">
+            <span>@ai_tips</span>
+            <span>9 / 9</span>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import shutil
 
+from .ownership import load_owners, register_owner
+
 
 PROJECT_ID_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 
@@ -19,7 +21,7 @@ def create_project(
 ) -> Path:
     validate_project_id(project_id)
     project_dir = vault_root / "projects" / project_id
-    if project_dir.exists():
+    if project_dir.exists() or project_id in load_owners(vault_root):
         raise FileExistsError(project_dir)
     template = vault_root / "system" / "templates" / "project"
     stamp = (created_date or date.today()).isoformat()
@@ -36,4 +38,5 @@ def create_project(
             for source, replacement in replacements.items():
                 text = text.replace(source, replacement)
             path.write_text(text, encoding="utf-8")
+    register_owner(vault_root, project_id, "codex")
     return project_dir

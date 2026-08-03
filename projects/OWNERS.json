@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "projects": {
+    "naver_screen_agent": {
+      "owner": "antigravity",
+      "other_runtime_policy": "no-touch"
+    }
+  }
+}

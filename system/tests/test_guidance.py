@@ -11,6 +11,9 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("PROJECT.md", text); self.assertIn("SSOT", text); self.assertIn("전체 볼트", text)
 
     def test_common_skills_have_metadata(self) -> None:
-        for name in {"project-new", "project-enter", "vault-search", "note-promote", "vault-doctor"}:
+        for name in {"knowledge-ingest", "project-new", "project-enter", "vault-search", "vault-doctor"}:
             text = (REPO / ".agents/skills" / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\nname: ")); self.assertIn("description:", text)
+
+    def test_local_ssot_promotion_skill_is_not_exposed(self) -> None:
+        self.assertFalse((REPO / ".agents" / "skills" / "note-promote").exists())

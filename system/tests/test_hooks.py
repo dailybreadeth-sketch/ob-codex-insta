@@ -6,9 +6,53 @@ import unittest
 from unittest.mock import patch
 
 from system.scripts import hook
+from system.scripts.vault_ops.hook_policy import command_is_read_only, command_is_write
 
 
 class HookTests(unittest.TestCase):
+    def test_checkpoint_commands_have_expected_write_policy(self) -> None:
+        check = "python3 system/scripts/vault.py checkpoint-check --runtime codex"
+        stage = "python3 system/scripts/vault.py checkpoint-stage --runtime codex"
+        self.assertTrue(command_is_read_only(check))
+        self.assertTrue(command_is_write(stage))
+
+    def test_denies_codex_patch_to_antigravity_project(self) -> None:
+        root = Path(tempfile.mkdtemp())
+        (root / "projects" / "naver_screen_agent").mkdir(parents=True)
+        (root / "projects" / "OWNERS.json").write_text(
+            json.dumps(
+                {
+                    "version": 1,
+                    "projects": {
+                        "naver_screen_agent": {
+                            "owner": "antigravity",
+                            "other_runtime_policy": "no-touch",
+                        }
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        payload = {
+            "cwd": str(root),
+            "tool_name": "apply_patch",
+            "tool_input": {
+                "command": (
+                    "*** Begin Patch\n"
+                    "*** Update File: projects/naver_screen_agent/main.py\n"
+                    "*** End Patch"
+                )
+            },
+        }
+
+        response = hook.pre_tool_use(payload)
+
+        self.assertEqual(
+            response["hookSpecificOutput"]["permissionDecision"],
+            "deny",
+        )
+        self.assertIn("antigravity", response["hookSpecificOutput"]["permissionDecisionReason"])
+
     def test_blocks_direct_ssot_patch(self) -> None:
         response = hook.pre_tool_use({"cwd": "/vault/projects/alpha", "tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** Update File: ssot/a.md\n*** End Patch"}})
         self.assertEqual(response["hookSpecificOutput"]["permissionDecision"], "deny")
@@ -30,6 +74,22 @@ class HookTests(unittest.TestCase):
             "tool_input": {"command": "cp notes/a.md ssot/a.md"},
         }
         response = hook.pre_tool_use(payload)
+        self.assertEqual(
+            response["hookSpecificOutput"]["permissionDecision"],
+            "deny",
+        )
+
+    def test_blocks_python_write_to_protected_ssot_without_shell_marker(self) -> None:
+        payload = {
+            "cwd": "/vault/projects/alpha",
+            "tool_name": "Bash",
+            "tool_input": {
+                "command": "python3 -c \"open('ssot/a.md','w').write('changed')\""
+            },
+        }
+
+        response = hook.pre_tool_use(payload)
+
         self.assertEqual(
             response["hookSpecificOutput"]["permissionDecision"],
             "deny",
@@ -93,6 +153,6 @@ class HookTests(unittest.TestCase):
             capture_output=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        audit_files = list((project / "audit").glob("*.jsonl"))
+        audit_files = list((project / "audit").glob("**/*.jsonl"))
         self.assertEqual(len(audit_files), 1)
         self.assertIn('"target":"notes/a.md"', audit_files[0].read_text(encoding="utf-8"))

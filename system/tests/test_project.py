@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from system.scripts.vault_ops.project import create_project, validate_project_id
+from system.scripts.vault_ops.ownership import load_owners
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -26,6 +27,7 @@ class ProjectTests(unittest.TestCase):
         self.assertTrue((project / ".agents" / "skills").is_dir())
         self.assertTrue((project / ".index").is_dir())
         self.assertIn("id: alpha-project", (project / "PROJECT.md").read_text(encoding="utf-8"))
+        self.assertEqual(load_owners(root)["alpha-project"].owner, "codex")
 
     def test_rejects_invalid_or_existing_project_ids(self) -> None:
         root = self.make_vault()

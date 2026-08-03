@@ -1,4 +1,0 @@
-model_reasoning_effort = "high"
-
-[tools]
-web_search = false

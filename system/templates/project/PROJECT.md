@@ -4,7 +4,7 @@ status: active
 type: __PROJECT_TYPE__
 updated: __DATE__
 default_search_scope: project
-active_skills: []
+active_skills: [vault-search, vault-doctor]
 validation: []
 ---
 # __TITLE__
@@ -13,6 +13,6 @@ validation: []
 
 ## 현재 상태
 
-## 핵심 SSOT
+## 읽기 전용 최종 참조
 
 ## 다음 행동

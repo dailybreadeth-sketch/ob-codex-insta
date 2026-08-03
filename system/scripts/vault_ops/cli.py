@@ -1,17 +1,16 @@
 """Command-line dispatch for deterministic vault operations."""
 
 import argparse
-from datetime import datetime
-import json
 from pathlib import Path
-from pathlib import PurePosixPath
 
 from .config_policy import validate_project_config
+from .checkpoint_scope import read_staged_changes, stage_checkpoint, validate_checkpoint_changes
 from .doctor import run_doctor
-from .metadata import parse_document, parse_project_manifest
+from .links import check_markdown_links
+from .metadata import parse_project_manifest
+from .ownership import register_owner
 from .project import create_project, validate_project_id
 from .search import search_documents
-from .audit import AuditEvent, append_event
 
 
 def dispatch(vault_root: Path, arguments: list[str]) -> int:
@@ -20,6 +19,9 @@ def dispatch(vault_root: Path, arguments: list[str]) -> int:
     new = commands.add_parser("new")
     new.add_argument("project_id")
     new.add_argument("--title", required=True)
+    register = commands.add_parser("register")
+    register.add_argument("project_id")
+    register.add_argument("--owner", choices=("codex", "antigravity"), required=True)
     check = commands.add_parser("project-check")
     check.add_argument("project_id")
     doctor = commands.add_parser("doctor")
@@ -27,12 +29,20 @@ def dispatch(vault_root: Path, arguments: list[str]) -> int:
     doctor.add_argument("--quick", action="store_true")
     search = commands.add_parser("search")
     search.add_argument("--project", required=True); search.add_argument("--scope", default="project"); search.add_argument("--query", required=True)
-    promote = commands.add_parser("promote")
-    promote.add_argument("--project", required=True); promote.add_argument("--source", required=True); promote.add_argument("--target", required=True); promote.add_argument("--approval")
+    commands.add_parser("links")
+    checkpoint_stage = commands.add_parser("checkpoint-stage")
+    checkpoint_stage.add_argument("--runtime", choices=("codex", "antigravity"), required=True)
+    checkpoint_stage.add_argument("--project")
+    checkpoint_check = commands.add_parser("checkpoint-check")
+    checkpoint_check.add_argument("--runtime", choices=("codex", "antigravity"), required=True)
     args = parser.parse_args(arguments)
     if args.command == "new":
         project = create_project(vault_root, args.project_id, args.title)
         print(project.relative_to(vault_root).as_posix())
+        return 0
+    if args.command == "register":
+        path = register_owner(vault_root, args.project_id, args.owner)
+        print(path.relative_to(vault_root).as_posix())
         return 0
     if args.command == "project-check":
         validate_project_id(args.project_id)
@@ -52,45 +62,20 @@ def dispatch(vault_root: Path, arguments: list[str]) -> int:
     if args.command == "search":
         for hit in search_documents(vault_root, args.project, args.query, args.scope): print(hit.path.as_posix())
         return 0
-    if args.command == "promote":
-        if args.approval != "user": raise ValueError("promotion requires --approval user")
-        project = vault_root / "projects" / args.project
-        source_relative = PurePosixPath(args.source)
-        target_relative = PurePosixPath(args.target)
-        if source_relative.is_absolute() or ".." in source_relative.parts:
-            raise ValueError("source must stay inside the project")
-        if (
-            target_relative.is_absolute()
-            or ".." in target_relative.parts
-            or not target_relative.parts
-            or target_relative.parts[0] != "ssot"
-        ):
-            raise ValueError("target must stay inside the project ssot directory")
-        source = project / source_relative
-        target = project / target_relative
-        if not source.is_file(): raise ValueError(f"missing source: {args.source}")
-        document = parse_document(source)
-        if (
-            document.doc_type != "note"
-            or document.status != "draft"
-            or not document.sources
-        ):
-            raise ValueError("promotion requires a draft note with at least one source")
-        source_lines = "\n".join(
-            f"  - {json.dumps(item, ensure_ascii=False)}"
-            for item in document.sources
-        )
-        text = (
-            "---\n"
-            "type: ssot\n"
-            "status: approved\n"
-            f"last_verified: {datetime.now().astimezone().date().isoformat()}\n"
-            "sources:\n"
-            f"{source_lines}\n"
-            "---\n"
-            f"{document.body}"
-        )
-        target.parent.mkdir(parents=True, exist_ok=True); target.write_text(text, encoding="utf-8")
-        append_event(vault_root, project, AuditEvent(datetime.now().astimezone().isoformat(), args.project, "ssot.update", "approved note promotion", "success", target=args.target, sources=(args.source,), approval="user"))
-        print(target.relative_to(vault_root).as_posix()); return 0
+    if args.command == "links":
+        broken = check_markdown_links(vault_root, [vault_root])
+        for item in broken:
+            print(f"{item.source.as_posix()} -> {item.target}")
+        return 1 if broken else 0
+    if args.command == "checkpoint-stage":
+        changes = stage_checkpoint(vault_root, args.runtime, args.project)
+        print(f"staged\t{len(changes)}")
+        return 0
+    if args.command == "checkpoint-check":
+        changes = read_staged_changes(vault_root)
+        errors = validate_checkpoint_changes(vault_root, args.runtime, changes)
+        if errors:
+            raise ValueError("; ".join(errors))
+        print(f"checked\t{len(changes)}")
+        return 0
     return 2

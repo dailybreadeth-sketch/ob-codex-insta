@@ -17,7 +17,7 @@ class SearchTests(unittest.TestCase):
         self.write(root, "projects/alpha/ssot/pricing.md", '---\ntype: ssot\nstatus: approved\nlast_verified: 2026-07-31\nsources: ["[[source-a]]"]\n---\n# 가격 기준\n알파 가격은 10입니다.\n')
         self.write(root, "wiki/concepts/pricing.md", '---\ntype: note\nstatus: verified\ntags: [pricing]\nsources: []\nupdated: 2026-07-31\n---\n# 가격 개념\n공통 가격입니다.\n')
         self.write(root, "projects/beta/notes/pricing.md", '---\ntype: note\nstatus: draft\ntags: [pricing]\nsources: []\nupdated: 2026-07-31\n---\n# 베타 가격\n베타 가격입니다.\n')
-        build_catalog([root / "projects" / "alpha", root / "wiki", root / "projects" / "beta"], root / "projects" / "alpha" / ".index" / "catalog.jsonl")
+        build_catalog([root / "projects" / "alpha", root / "wiki", root / "projects" / "beta"], root / "projects" / "alpha" / ".index" / "codex" / "catalog.jsonl")
         hits = search_documents(root, "alpha", "가격", scope="project")
         self.assertEqual([hit.path.as_posix() for hit in hits], ["projects/alpha/ssot/pricing.md"])
 

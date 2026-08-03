@@ -1,3 +1,3 @@
-# SSOT
+# Final SSOT
 
-근거가 있는 draft note와 사용자 승인 없이는 SSOT를 만들거나 수정하지 않는다.
+Codex는 최종 SSOT를 만들거나 수정하지 않는다. 외부에서 확정된 SSOT는 읽기 전용으로 참조하고, 전달할 연구 결과는 `outputs/promotion-candidates/`에 작성한다.

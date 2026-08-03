@@ -1,13 +1,13 @@
 ---
 name: vault-search
-description: Search project-first knowledge through the shared Wiki without reading whole folders.
+description: Use when searching project references or provisional Codex knowledge without reading whole folders.
 ---
 
 Search in this order and stop when the evidence is sufficient:
 
-1. Current project `ssot/`
-2. `wiki/ssot/`
-3. Current project `notes/`
-4. `wiki/notes/`
+1. Final read-only references linked by the current `PROJECT.md`
+2. Current project `notes/`
+3. `wiki/notes/`
+4. Relevant `sources/`
 
-Search other projects only when the user explicitly asks. Return the main SSOT, note, and source paths used.
+Search other projects only when the user explicitly asks. Return the main reference, note, and source paths used.

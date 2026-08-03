@@ -12,7 +12,29 @@ class AuditTests(unittest.TestCase):
         root = Path(tempfile.mkdtemp())
         cwd = root / "projects" / "alpha" / "work"
         cwd.mkdir(parents=True)
-        self.assertEqual(audit_path_for(root, cwd, datetime(2026, 7, 31, tzinfo=timezone.utc)).relative_to(root).as_posix(), "projects/alpha/audit/2026-07.jsonl")
+        self.assertEqual(
+            audit_path_for(
+                root,
+                cwd,
+                datetime(2026, 7, 31, tzinfo=timezone.utc),
+                "codex",
+                "thread-a",
+            ).relative_to(root).as_posix(),
+            "projects/alpha/audit/codex/2026-07-thread-a.jsonl",
+        )
+
+    def test_runtime_audits_have_distinct_paths(self) -> None:
+        root = Path(tempfile.mkdtemp())
+        cwd = root / "projects" / "alpha"
+        cwd.mkdir(parents=True)
+        timestamp = datetime(2026, 7, 31, tzinfo=timezone.utc)
+
+        codex = audit_path_for(root, cwd, timestamp, "codex", "thread-a")
+        antigravity = audit_path_for(root, cwd, timestamp, "antigravity", "run-b")
+
+        self.assertNotEqual(codex, antigravity)
+        self.assertIn("/codex/", codex.as_posix())
+        self.assertIn("/antigravity/", antigravity.as_posix())
 
     def test_appends_redacted_event(self) -> None:
         root = Path(tempfile.mkdtemp())

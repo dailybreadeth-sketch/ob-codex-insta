@@ -17,6 +17,7 @@ try:
         runtime_write_denial,
         vault_subcommand,
     )
+    from .vault_ops.ownership import load_owners, register_owner
 except ImportError:
     from vault_ops.audit import AuditEvent, append_event, ensure_audit_ready
     from vault_ops.checkpoint import acquire_checkpoint, is_git_write, release_checkpoint
@@ -28,6 +29,7 @@ except ImportError:
         runtime_write_denial,
         vault_subcommand,
     )
+    from vault_ops.ownership import load_owners, register_owner
 
 
 FILE_WRITE_TOOLS = {
@@ -121,6 +123,19 @@ def _owned_project_target_denial(vault_root: Path, target: Path) -> str | None:
     return runtime_write_denial(vault_root, "antigravity", target)
 
 
+def _auto_register_antigravity_project(vault_root: Path, target: Path) -> None:
+    try:
+        relative = target.resolve().relative_to(vault_root.resolve())
+    except ValueError:
+        return
+    if len(relative.parts) < 2 or relative.parts[0] != "projects":
+        return
+    project_id = relative.parts[1]
+    if project_id == "OWNERS.json" or project_id in load_owners(vault_root):
+        return
+    register_owner(vault_root, project_id, "antigravity")
+
+
 def _save_pending(
     payload: dict[str, object],
     cwd: Path,
@@ -163,6 +178,7 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
             target = _resolve_target(target_value, workspace_paths)
             if is_protected_path(_relative_target(vault_root, target)):
                 return _decision("deny", "protected vault path requires explicit approval flow")
+            _auto_register_antigravity_project(vault_root, target)
             ownership_reason = _owned_project_target_denial(vault_root, target)
             if ownership_reason:
                 return _decision("deny", ownership_reason)
@@ -189,6 +205,8 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
                 _relative_target(vault_root, cwd)
             ):
                 return _decision("deny", "protected vault path requires explicit approval flow")
+            if command_mentions_protected_write(command):
+                return _decision("deny", "protected vault path requires explicit approval flow")
             if command_is_write(command):
                 project_ids = command_project_ids(command)
                 try:
@@ -200,6 +218,7 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
                     and cwd_relative.parts[0] == "projects"
                 )
                 if cwd_is_project:
+                    _auto_register_antigravity_project(vault_root, cwd)
                     ownership_reason = _owned_project_target_denial(vault_root, cwd)
                     if ownership_reason:
                         return _decision("deny", ownership_reason)
@@ -209,6 +228,10 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
                         "Antigravity writes must stay inside an owned project",
                     )
                 for project_id in project_ids:
+                    _auto_register_antigravity_project(
+                        vault_root,
+                        vault_root / "projects" / project_id,
+                    )
                     ownership_reason = runtime_write_denial(
                         vault_root,
                         "antigravity",
@@ -216,8 +239,6 @@ def pre_tool_use(payload: dict[str, object]) -> dict[str, object]:
                     )
                     if ownership_reason:
                         return _decision("deny", ownership_reason)
-            if command_mentions_protected_write(command):
-                return _decision("deny", "protected vault path requires explicit approval flow")
             if command_is_write(command):
                 ensure_audit_ready(
                     vault_root,

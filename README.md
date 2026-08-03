@@ -13,7 +13,7 @@ Gemini가 넓게 모으고, Codex가 출처·중복·한계를 검수하고, 사
 
 ## 공유 범위
 
-두 런타임은 업무 파일, 루트 `.env`, Git 이력, 감사 기록, 캐시를 읽을 수 있습니다. 쓰기는 등록된 자기 프로젝트로 제한됩니다. 루트 `.env`는 Git에서 제외되며 비밀값은 출력·감사·문서·Git diff에 남기지 않습니다.
+두 런타임은 업무 파일, 루트 `.env`, Git 이력, 감사 기록, 캐시를 읽을 수 있습니다. 쓰기는 자기 프로젝트로 제한됩니다. 루트 `.env`는 Git에서 제외되며 비밀값은 출력·감사·문서·Git diff에 남기지 않습니다.
 
 ## 시작
 
@@ -24,11 +24,7 @@ python3 system/scripts/vault.py new my-project --title "내 프로젝트"
 ./bin/osdn my-project
 ```
 
-새 Antigravity 프로젝트를 만들기 전 소유권 등록:
-
-```sh
-python3 system/scripts/vault.py register my-project --owner antigravity
-```
+새 Antigravity 프로젝트는 별도 등록이 필요 없습니다. Antigravity가 `projects/my-project/`에 처음 쓰기를 시도하면 자동으로 Antigravity 소유가 되고, 이후 Codex 체크포인트에서도 자동 제외됩니다. 이미 Codex 소유로 등록된 프로젝트는 자동 전환되지 않습니다.
 
 검색과 검수:
 

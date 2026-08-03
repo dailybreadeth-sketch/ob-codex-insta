@@ -6,6 +6,8 @@ import unittest
 from system.scripts import antigravity_hook
 from system.scripts.vault_ops.hook_policy import is_protected_path
 from system.scripts.vault_ops.checkpoint import acquire_checkpoint, release_checkpoint
+from system.scripts.vault_ops.checkpoint_scope import checkpoint_excluded_projects
+from system.scripts.vault_ops.ownership import load_owners
 
 
 class AntigravityHookTests(unittest.TestCase):
@@ -132,6 +134,37 @@ class AntigravityHookTests(unittest.TestCase):
 
         self.assertEqual(response["decision"], "deny")
         self.assertIn("codex", response["reason"])
+        self.assertEqual(load_owners(self.root)["codex-project"].owner, "codex")
+
+    def test_first_file_write_auto_registers_antigravity_project(self) -> None:
+        target = self.root / "projects" / "future-app" / "notes" / "idea.md"
+        payload = self.payload(
+            "write_to_file",
+            {"TargetFile": str(target), "CodeContent": "draft"},
+        )
+
+        response = antigravity_hook.pre_tool_use(payload)
+
+        self.assertEqual(response["decision"], "ask")
+        self.assertEqual(load_owners(self.root)["future-app"].owner, "antigravity")
+        self.assertIn(
+            "future-app",
+            checkpoint_excluded_projects(self.root, "codex"),
+        )
+
+    def test_first_root_command_auto_registers_referenced_project(self) -> None:
+        payload = self.payload(
+            "run_command",
+            {
+                "CommandLine": "mkdir projects/future-app",
+                "Cwd": str(self.root),
+            },
+        )
+
+        response = antigravity_hook.pre_tool_use(payload)
+
+        self.assertEqual(response["decision"], "ask")
+        self.assertEqual(load_owners(self.root)["future-app"].owner, "antigravity")
 
     def test_denies_direct_file_write_outside_owned_projects(self) -> None:
         payload = self.payload(

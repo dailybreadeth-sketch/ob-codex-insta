@@ -9,4 +9,5 @@
 - 최종 SSOT는 직접 수정하지 않는다. 요청받은 전달 후보는 `outputs/promotion-candidates/`에 결론·근거·한계·출처를 포함해 작성한다.
 - `ssot/`, `system/`, `.codex/`, `.git/`, `AGENTS.md`, `PROJECT.md`, `.env`는 보호 경로다.
 - 기존 사용자 변경을 보존하고 같은 파일에 다른 에이전트와 동시에 쓰지 않는다.
+- 미등록 `projects/<id>`의 첫 Antigravity 쓰기는 Antigravity 소유로 자동 등록한다. 등록된 기존 소유권은 자동 변경하지 않는다.
 - 체크포인트 전에는 전체 테스트, 현재 프로젝트 doctor, `git diff --check`를 실행한다.

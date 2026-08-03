@@ -1,7 +1,15 @@
 {
   "version": 1,
   "projects": {
+    "antigravity-projects": {
+      "owner": "antigravity",
+      "other_runtime_policy": "no-touch"
+    },
     "brand-sheet-agent": {
+      "owner": "codex",
+      "other_runtime_policy": "no-touch"
+    },
+    "naver-keyword": {
       "owner": "codex",
       "other_runtime_policy": "no-touch"
     },

@@ -2,6 +2,7 @@
 
 Easy · Light · Fast · Visible.
 
+- 파일과 폴더를 새로 만들거나 이름을 바꿀 때는 확장자를 제외한 이름을 소문자 케밥 케이스(`kebab-case`)로 짓는다. 공백, 언더스코어, 대문자 혼용을 사용하지 않는다. 단, 도구·플랫폼이 이름을 고정한 예약 파일은 예외다.
 - `projects/OWNERS.json`이 프로젝트의 단일 쓰기 소유자를 정한다. Antigravity가 미등록 `projects/<id>`에 처음 쓰기를 시도하면 Antigravity 소유로 자동 등록한다. 기존 소유권은 자동 변경하지 않는다.
 - Codex는 Codex 소유 프로젝트만 수정한다. Antigravity는 전체 볼트의 업무 파일을 읽을 수 있지만 Antigravity 소유 프로젝트만 수정한다.
 - 기본 범위는 현재 프로젝트다. 루트와 프로젝트 `AGENTS.md`, `PROJECT.md`, 연결된 읽기 전용 최종 참조, 현재 프로젝트 노트, `wiki/notes/` 순으로 읽는다.

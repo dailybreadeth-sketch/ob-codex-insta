@@ -53,10 +53,10 @@ def main():
         if i < 30:
             table.add_row(row[0], f"{row[1]:,}", f"{row[2]:.2f}%", f"{row[3]:.1f}")
         df_data.append({
-            "Keyword": row[0], 
-            "Mobile_SearchVol": row[1], 
-            "Mobile_CTR": row[2], 
-            "Expected_Clicks": row[3]
+            "키워드": row[0], 
+            "모바일_검색량": row[1], 
+            "모바일_클릭률(%)": row[2], 
+            "예상_월_클릭수": row[3]
         })
         
     console.print(table)

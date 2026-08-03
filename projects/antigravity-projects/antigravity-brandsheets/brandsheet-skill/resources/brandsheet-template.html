@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMEN Brand Sheet</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Base Variables */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Outfit', sans-serif;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* -------------------------------------------------------------
+           THEME 1: SAAS DASHBOARD STYLE
+           ------------------------------------------------------------- */
+        body.theme-saas {
+            --bg-color: #F5F7FA; /* Moon White */
+            --card-bg: #ffffff;
+            --text-main: #1A2332; /* Midnight Blue */
+            --text-muted: #64748B; /* Slate Gray */
+            --border-color: #E2E8F0; 
+            --primary-accent: #1A2332; /* Midnight Blue */
+            --badge-bg: #E8DCC4; /* Warm Sand */
+            
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+        
+        .theme-saas .notion-specific { display: none; }
+        
+        .theme-saas .navbar {
+            background-color: var(--primary-accent);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .theme-saas .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .theme-saas .page-header { margin-bottom: 32px; }
+        .theme-saas .page-title { font-size: 24px; font-weight: 700; margin: 0 0 8px 0; }
+        .theme-saas .page-subtitle { font-size: 14px; color: var(--text-muted); }
+        
+        .theme-saas .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .theme-saas .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        
+        .theme-saas .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .theme-saas .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .theme-saas .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .theme-saas .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--badge-bg);
+            border-radius: 6px;
+            font-size: 12px;
+            margin: 0 4px 8px 0;
+            color: #1A2332;
+            font-weight: 500;
+        }
+        .theme-saas .badge.use { background-color: #E8DCC4; color: #1A2332; }
+        .theme-saas .badge.avoid { background-color: #FF9F89; color: #ffffff; text-decoration: line-through; }
+        
+        .theme-saas .color-row { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+        .theme-saas .color-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .theme-saas .color-circle { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-color); }
+        .theme-saas .color-label { font-size: 11px; color: var(--text-muted); }
+        .theme-saas ul { margin: 0; padding-left: 20px; font-size: 14px; }
+        .theme-saas li { margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .theme-saas .grid-2, .theme-saas .grid-3 { display: flex; flex-direction: column; }
+        }
+
+        /* -------------------------------------------------------------
+           THEME 2: NOTION STYLE
+           ------------------------------------------------------------- */
+        body.theme-notion {
+            --bg-color: #ffffff;
+            --text-main: #37352f;
+            --text-muted: #9b9a97;
+            --border-color: #ededed;
+            --callout-bg: #f7f6f3;
+            --green-bg: #e7f3f1;
+            --green-text: #0f7b6c;
+            --red-bg: #fdebec;
+            --red-text: #e255a1;
+            
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .theme-notion .saas-specific { display: none; }
+        
+        .theme-notion .notion-cover {
+            width: 100%;
+            height: 30vh;
+            background: linear-gradient(135deg, #1A2332, #64748B, #F5F7FA);
+        }
+        
+        .theme-notion .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px 10vh 40px;
+            position: relative;
+        }
+        
+        .theme-notion .notion-icon {
+            font-size: 78px;
+            margin-top: -48px;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+        
+        .theme-notion .page-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            letter-spacing: -0.5px;
+        }
+        
+        .theme-notion .page-subtitle {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            background-color: var(--callout-bg);
+            border-radius: 4px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        
+        .theme-notion .card { margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; }
+        .theme-notion .card-header { font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+        .theme-notion .section-title { font-size: 20px; font-weight: 600; margin: 16px 0 8px 0; }
+        
+        .theme-notion .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            margin-right: 4px;
+            background-color: var(--callout-bg);
+        }
+        .theme-notion .badge.use { background-color: var(--green-bg); color: var(--green-text); }
+        .theme-notion .badge.avoid { background-color: var(--red-bg); color: var(--red-text); text-decoration: line-through; }
+        
+        .theme-notion .color-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+        .theme-notion .color-item { border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+        .theme-notion .color-circle { width: 100%; height: 80px; border-radius: 0; border: none; }
+        .theme-notion .color-label { display: block; padding: 8px 12px; font-size: 12px; }
+        
+        .theme-notion ul { padding-left: 24px; }
+        .theme-notion li { margin-bottom: 6px; }
+
+        /* -------------------------------------------------------------
+           THEME 3: CURSOR IDE STYLE
+           ------------------------------------------------------------- */
+        body.theme-cursor {
+            --bg-color: #1e1e1e;
+            --text-main: #d4d4d4;
+            --text-muted: #858585;
+            --border-color: #333333;
+            --callout-bg: #252526;
+            --card-bg: #1e1e1e;
+            --primary-accent: #569CD6; /* Blue syntax */
+            --green-text: #4EC9B0; /* Teal syntax */
+            --red-text: #CE9178; /* Orange syntax */
+            
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        .theme-cursor .saas-specific, .theme-cursor .notion-specific { display: none; }
+        
+        .theme-cursor .container { max-width: 900px; margin: 40px auto; padding: 0 20px; border-left: 1px solid var(--border-color); padding-left: 40px; }
+        
+        /* IDE Tab bar mock */
+        .theme-cursor::before {
+            content: "brandsheet.json \00D7";
+            display: block;
+            background: #252526;
+            color: #9cdcfe;
+            padding: 8px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .theme-cursor .page-header::before { content: "// LUMEN Brand Guideline\n"; color: #6A9955; font-size: 14px; white-space: pre; }
+        .theme-cursor .page-title { font-size: 28px; font-weight: normal; color: #569CD6; margin: 8px 0; }
+        .theme-cursor .page-title::before { content: "const "; color: #569CD6; }
+        .theme-cursor .page-subtitle { color: #CE9178; margin-bottom: 32px; font-size: 14px; }
+        .theme-cursor .page-subtitle::before { content: "\""; }
+        .theme-cursor .page-subtitle::after { content: "\";"; }
+        
+        .theme-cursor .card { margin-bottom: 32px; padding-left: 16px; border-left: 1px solid #404040; }
+        .theme-cursor .card-header { font-size: 18px; color: #4EC9B0; margin-bottom: 16px; }
+        .theme-cursor .card-header::before { content: "class "; color: #569CD6; }
+        .theme-cursor .card-header::after { content: " {"; color: #d4d4d4; }
+        .theme-cursor .card::after { content: "}"; color: #d4d4d4; font-size: 18px; display: block; margin-top: 16px; }
+
+        .theme-cursor .section-title { font-size: 14px; color: #9cdcfe; margin: 16px 0 8px 0; }
+        
+        .theme-cursor .badge { display: inline-block; padding: 2px 6px; background: #2d2d2d; border: 1px solid #404040; border-radius: 4px; font-size: 12px; margin-right: 6px; color: #dcdcaa; }
+        .theme-cursor .badge.use { color: var(--green-text); }
+        .theme-cursor .badge.avoid { color: var(--red-text); text-decoration: line-through; opacity: 0.7; }
+        
+        .theme-cursor .color-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .theme-cursor .color-item { display: flex; align-items: center; gap: 8px; background: #252526; padding: 4px 12px; border-radius: 4px; border: 1px solid var(--border-color); }
+        .theme-cursor .color-circle { width: 12px; height: 12px; border-radius: 2px; }
+        .theme-cursor .color-label { font-size: 12px; color: #CE9178; }
+        
+        .theme-cursor ul { padding-left: 20px; list-style-type: none; border-left: 1px dotted #404040; }
+        .theme-cursor li::before { content: "-> "; color: #569CD6; }
+        .theme-cursor li { margin-bottom: 8px; font-size: 14px; }
+    </style>
+</head>
+<body class="theme-saas">
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🎨 Switch to Notion Theme</button>
+
+    <!-- Theme 1 (SaaS) Specific Navbar -->
+    <nav class="navbar saas-specific">
+        <div style="font-weight:700; font-size:18px; font-family:'Outfit', sans-serif;">LUMEN</div>
+        <div style="display:flex; gap:24px; font-size:14px;">
+            <span>브랜드 홈</span>
+            <span>디자인 에셋</span>
+            <span style="font-weight:600; color:#fff;">브랜드시트(SSOT)</span>
+        </div>
+    </nav>
+
+    <!-- Theme 2 (Notion) Specific Cover -->
+    <div class="notion-cover notion-specific"></div>
+
+    <main class="container">
+        
+        <!-- Theme 2 (Notion) Specific Icon -->
+        <div class="notion-icon notion-specific">🌙</div>
+        
+        <header class="page-header">
+            <h1 class="page-title">루멘(LUMEN) 브랜드 가이드라인</h1>
+            <div class="page-subtitle">현재 위치 → 브랜드시트(SSOT) · 2026 Sleep-Tech 가이드</div>
+        </header>
+
+        <div class="grid-2">
+            <!-- Brand Core Card -->
+            <div class="card">
+                <div class="card-header">Brand Core</div>
+                
+                <div class="section-title">Vision</div>
+                <div style="margin-bottom:16px;">빛과 소리의 미세한 제어로 인간이 누릴 수 있는 가장 완벽한 쉼을 설계한다.</div>
+                
+                <div class="section-title">Mission</div>
+                <ul>
+                    <li><strong>조명(Light):</strong> 생체 리듬(Circadian)에 맞춘 자연광 모사 기술</li>
+                    <li><strong>음향(Sound):</strong> 백색소음을 넘어선 뇌파 동조 엠비언트 사운드</li>
+                    <li><strong>공간(Space):</strong> 불필요한 시각적 노이즈를 제거한 미니멀리즘 디자인</li>
+                </ul>
+            </div>
+
+            <!-- Core Values Card -->
+            <div class="card">
+                <div class="card-header">Core Values</div>
+                
+                <div class="section-title">3대 본질적 가치</div>
+                <div style="margin-top: 16px;">
+                    <div style="margin-bottom: 16px;">
+                        <strong>1. Invisible Tech</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">기술이 공간과 휴식을 방해하지 않고 스며들게 하는 디자인</div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>2. Rhythm of Nature</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">태양의 흐름과 자연의 소리를 그대로 구현하는 솔루션</div>
+                    </div>
+                    <div>
+                        <strong>3. Uncompromised Calm</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">압도적인 안도감을 선사하기 위한 타협 없는 퀄리티</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Tone & Manner</div>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="section-title">권장 어휘 (USE)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge use">차분한</span>
+                        <span class="badge use">정제된</span>
+                        <span class="badge use">안도감</span>
+                        <span class="badge use">스며드는</span>
+                        <span class="badge use">자연스러운</span>
+                        <span class="badge use">비워내는</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-title">금지 어휘 (AVOID)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge avoid">기계적인</span>
+                        <span class="badge avoid">인위적인</span>
+                        <span class="badge avoid">즉각적인</span>
+                        <span class="badge avoid">스마트폰 연동 강요</span>
+                        <span class="badge avoid">화려한</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Design System</div>
+            
+            <div class="grid-3">
+                <div>
+                    <div class="section-title">Color Palette</div>
+                    <div class="color-row">
+                        <div class="color-item"><div class="color-circle" style="background-color:#1A2332;"></div><span class="color-label">Midnight Blue</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#F5F7FA;"></div><span class="color-label">Moon White</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#E8DCC4;"></div><span class="color-label">Warm Sand</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#64748B;"></div><span class="color-label">Slate Gray</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#FF9F89;"></div><span class="color-label">Soft Coral</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Typography</div>
+                    <div style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:600;">Outfit (English)</div>
+                    <div style="font-family:'Pretendard',sans-serif; font-size:18px; font-weight:600;">Pretendard (한글)</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.querySelector('.theme-toggle-btn');
+            
+            if (body.classList.contains('theme-saas')) {
+                body.classList.replace('theme-saas', 'theme-notion');
+                btn.innerHTML = '🎨 Switch to Cursor IDE Theme';
+            } else if (body.classList.contains('theme-notion')) {
+                body.classList.replace('theme-notion', 'theme-cursor');
+                btn.innerHTML = '🎨 Switch to SaaS Theme';
+            } else {
+                body.classList.replace('theme-cursor', 'theme-saas');
+                btn.innerHTML = '🎨 Switch to Notion Theme';
+            }
+        }
+    </script>
+</body>
+</html>

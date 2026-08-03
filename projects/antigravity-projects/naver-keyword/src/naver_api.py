@@ -6,8 +6,8 @@ import hmac
 import base64
 from dotenv import load_dotenv
 
-# 루트 .env 로드
-load_dotenv(os.path.join(os.path.dirname(__file__), '../../../.env'))
+# 루트 .env 로드 (src 폴더 기준 4단계 위)
+load_dotenv(os.path.join(os.path.dirname(__file__), '../../../../.env'))
 
 # 네이버 검색광고(SA) API 키
 SA_CUSTOMER_ID = os.getenv('NAVER_CUSTOMER_ID', '')

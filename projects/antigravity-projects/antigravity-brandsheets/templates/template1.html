@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réal Réal Brand Sheet</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #FDFBF7; /* Warm White */
+            --card-bg: #ffffff;
+            --text-main: #2D2D2D; /* Dark Charcoal */
+            --text-muted: #6B7355; /* Olive Gray */
+            --border-color: #DDE3D0; /* Sage Beige */
+            --primary-accent: #1B3A2D; /* Deep Forest */
+            --badge-bg: #f2f5ed; /* Light Sage */
+            --header-bg: #1B3A2D; /* Deep Forest for Nav */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Top Navigation */
+        .navbar {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--primary-accent);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            color: #ffffff;
+        }
+
+        .navbar-brand {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #DDE3D0;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Card Style */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Grid System */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* Typography inside cards */
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .content-text {
+            font-size: 15px;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        /* Badges & Tags */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--badge-bg);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0 4px 8px 0;
+        }
+
+        .badge.use {
+            background-color: #eaf5e1;
+            color: #4a7a18;
+        }
+
+        .badge.avoid {
+            background-color: #fce8e8;
+            color: #c92a2a;
+            text-decoration: line-through;
+        }
+
+        /* Color Swatches */
+        .color-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+        }
+
+        .color-label {
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-muted);
+        }
+
+        /* List style */
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 16px !important;
+            }
+            .navbar-menu {
+                display: none !important;
+            }
+            .container {
+                margin: 16px auto !important;
+                padding: 0 16px !important;
+            }
+            .grid-2, .grid-3 {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 16px !important;
+            }
+            .color-row {
+                flex-wrap: wrap !important;
+                justify-content: flex-start !important;
+                gap: 10px !important;
+            }
+            .page-title {
+                font-size: 22px !important;
+            }
+            .card {
+                padding: 16px !important;
+                margin-bottom: 16px !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">Réal Réal</div>
+        <div class="navbar-menu">
+            <span>브랜드 홈</span>
+            <span>디자인 에셋</span>
+            <span style="color: #ffffff; font-weight: 600;">브랜드시트(SSOT)</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <header class="page-header">
+            <h1 class="page-title">레알레알 브랜드 가이드라인</h1>
+            <p class="page-subtitle">현재 위치 → 브랜드시트(SSOT) · 2026년 기준 가이드</p>
+        </header>
+
+        <div class="grid-2">
+            <!-- Brand Core Card -->
+            <div class="card">
+                <div class="card-header">Brand Core <span class="badge">필독</span></div>
+                
+                <div class="section-title">Vision</div>
+                <div class="content-text">성분이 아니라, 두피 미생물이 자생할 수 있는 근본적인 환경을 복원한다.</div>
+                
+                <div class="section-title">Mission</div>
+                <ul>
+                    <li><strong>두피:</strong> 얼굴보다 얇고 취약한 피부 영역으로 대우</li>
+                    <li><strong>모낭:</strong> 표면 코팅을 배제하고 모낭의 구조적 볼륨 강화</li>
+                    <li><strong>얼굴:</strong> 두피 근막을 견인하여 처진 얼굴선까지 케어</li>
+                </ul>
+            </div>
+
+            <!-- Core Values Card -->
+            <div class="card">
+                <div class="card-header">Core Values</div>
+                
+                <div class="section-title">3대 본질적 약속</div>
+                <div style="margin-top: 16px;">
+                    <div style="margin-bottom: 16px;">
+                        <strong>1. Less Is Natural™</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0;">인위적인 것을 비워내 자연이 채우게 하는 비움의 미학</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>2. Head Skinification</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0;">뿌리-두피-모발을 하나로 통합하여 피부처럼 관리</p>
+                    </div>
+                    <div>
+                        <strong>3. The Aluminum Standard</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0;">빛과 산소를 차단하는 100% 리사이클링 알루미늄 용기 사용</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tone & Manner Card -->
+        <div class="card">
+            <div class="card-header">Tone & Manner <span class="badge">커뮤니케이션</span></div>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="section-title">권장 어휘 (USE)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge use">산뜻함</span>
+                        <span class="badge use">온전한</span>
+                        <span class="badge use">비로소</span>
+                        <span class="badge use">결</span>
+                        <span class="badge use">숨 쉬는</span>
+                        <span class="badge use">리추얼</span>
+                        <span class="badge use">여백</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-title">금지 어휘 (AVOID)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge avoid">기적의</span>
+                        <span class="badge avoid">폭발적</span>
+                        <span class="badge avoid">완벽 차단</span>
+                        <span class="badge avoid">치료</span>
+                        <span class="badge avoid">탈모 방지</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">※ 과장된 수식어 및 의약품 오인 표현 절대 금지</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design System Card -->
+        <div class="card">
+            <div class="card-header">Design System</div>
+            
+            <div class="grid-3">
+                <div>
+                    <div class="section-title">Color Palette</div>
+                    <div class="color-row">
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #DDE3D0;"></div>
+                            <span class="color-label">#DDE3D0</span>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #7EC11E;"></div>
+                            <span class="color-label">#7EC11E</span>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #1B3A2D;"></div>
+                            <span class="color-label">#1B3A2D</span>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #FDFBF7;"></div>
+                            <span class="color-label">#FDFBF7</span>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #6B7355;"></div>
+                            <span class="color-label">#6B7355</span>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-circle" style="background-color: #2D2D2D;"></div>
+                            <span class="color-label">#2D2D2D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Typography</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 4px;">Inter (English)</div>
+                    <div style="font-family: 'Pretendard', sans-serif; font-size: 18px; font-weight: 600;">Pretendard (한글)</div>
+                </div>
+                
+                <div>
+                    <div class="section-title">Positioning</div>
+                    <div style="padding: 16px; background-color: var(--badge-bg); border-radius: 8px; text-align: center;">
+                        <span style="font-weight: 700; color: var(--primary-accent);">K-Head Care Standard</span>
+                        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">High-End Headcare Premium</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

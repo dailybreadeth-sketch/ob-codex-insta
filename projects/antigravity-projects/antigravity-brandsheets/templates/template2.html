@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réal Réal Brand Sheet</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --notion-bg: #ffffff;
+            --notion-text: #37352f;
+            --notion-gray: #9b9a97;
+            --notion-border: #ededed;
+            --notion-callout-bg: #f7f6f3;
+            --notion-green-bg: #e7f3f1;
+            --notion-green-text: #0f7b6c;
+            --notion-red-bg: #fdebec;
+            --notion-red-text: #e255a1;
+            --brand-deep-forest: #1B3A2D;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;
+            background-color: var(--notion-bg);
+            color: var(--notion-text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Notion Cover */
+        .notion-cover {
+            width: 100%;
+            height: 30vh;
+            background: linear-gradient(135deg, #1B3A2D, #6B7355, #DDE3D0);
+            object-fit: cover;
+        }
+
+        /* Notion Container */
+        .notion-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px 10vh 40px;
+            position: relative;
+        }
+
+        /* Icon & Title */
+        .notion-icon {
+            font-size: 78px;
+            margin-top: -48px;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .notion-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Callout Block */
+        .notion-callout {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            background-color: var(--notion-callout-bg);
+            border-radius: 4px;
+            margin-bottom: 24px;
+        }
+
+        .notion-callout-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .notion-callout-text {
+            font-size: 15px;
+        }
+
+        /* Typography */
+        h1 { font-size: 30px; font-weight: 600; margin: 32px 0 16px 0; }
+        h2 { font-size: 24px; font-weight: 600; margin: 28px 0 12px 0; border-bottom: 1px solid var(--notion-border); padding-bottom: 4px; }
+        h3 { font-size: 20px; font-weight: 600; margin: 24px 0 8px 0; }
+        p { margin: 0 0 12px 0; }
+        
+        strong { font-weight: 600; }
+
+        /* Lists */
+        ul { margin: 0 0 16px 0; padding-left: 24px; }
+        li { margin-bottom: 6px; }
+
+        /* Divider */
+        hr {
+            border: none;
+            border-top: 1px solid var(--notion-border);
+            margin: 24px 0;
+        }
+
+        /* Inline Tags */
+        .notion-tag {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            margin-right: 4px;
+            background-color: var(--notion-callout-bg);
+        }
+
+        .notion-tag.green { background-color: var(--notion-green-bg); color: var(--notion-green-text); }
+        .notion-tag.red { background-color: var(--notion-red-bg); color: var(--notion-red-text); }
+
+        /* Quote Block */
+        .notion-quote {
+            border-left: 3px solid var(--notion-text);
+            padding-left: 14px;
+            margin: 16px 0;
+            font-size: 16px;
+        }
+
+        /* Color Swatches (Notion Gallery style) */
+        .color-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .color-card {
+            border: 1px solid var(--notion-border);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .color-fill {
+            height: 80px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: 8px 12px;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .notion-page { padding: 0 20px 5vh 20px; }
+            .notion-title { font-size: 32px; }
+            .notion-icon { font-size: 64px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="notion-cover"></div>
+
+    <main class="notion-page">
+        <div class="notion-icon">💎</div>
+        <h1 class="notion-title">Réal Réal 브랜드시트 (SSOT)</h1>
+        
+        <div class="notion-callout">
+            <div class="notion-callout-icon">📌</div>
+            <div class="notion-callout-text">
+                <strong>현재 위치</strong>: 브랜드 홈 / 디자인 에셋 / <strong>브랜드시트(SSOT)</strong><br>
+                <span style="color: var(--notion-gray);">2026년 기준 최종 업데이트 가이드라인입니다. 모든 브랜드 활동의 단일 진실 공급원(SSOT)으로 사용됩니다.</span>
+            </div>
+        </div>
+
+        <h2>Brand Core</h2>
+        
+        <h3>Vision</h3>
+        <p>성분이 아니라, 두피 미생물이 자생할 수 있는 근본적인 환경을 복원한다.</p>
+        
+        <h3>Mission</h3>
+        <ul>
+            <li><strong>두피:</strong> 얼굴보다 얇고 취약한 피부 영역으로 대우</li>
+            <li><strong>모낭:</strong> 표면 코팅을 배제하고 모낭의 구조적 볼륨 강화</li>
+            <li><strong>얼굴:</strong> 두피 근막을 견인하여 처진 얼굴선까지 케어</li>
+        </ul>
+
+        <hr>
+
+        <h2>Core Values (3대 본질적 약속)</h2>
+        <div class="notion-callout" style="background-color: #fff; border: 1px solid var(--notion-border);">
+            <div class="notion-callout-text">
+                <p><strong>1. Less Is Natural™</strong></p>
+                <p style="color: var(--notion-gray); font-size: 14px;">인위적인 것을 비워내 자연이 채우게 하는 비움의 미학</p>
+                
+                <p style="margin-top: 16px;"><strong>2. Head Skinification</strong></p>
+                <p style="color: var(--notion-gray); font-size: 14px;">뿌리-두피-모발을 하나로 통합하여 피부처럼 관리</p>
+                
+                <p style="margin-top: 16px;"><strong>3. The Aluminum Standard</strong></p>
+                <p style="color: var(--notion-gray); font-size: 14px;">빛과 산소를 차단하는 100% 리사이클링 알루미늄 용기 사용</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>Tone & Manner (커뮤니케이션)</h2>
+        <div class="notion-quote">
+            브랜드 메시지는 과장된 수식어 없이 본질적이고 우아하게 전달합니다.
+        </div>
+
+        <h3>권장 어휘 (USE)</h3>
+        <p>
+            <span class="notion-tag green">산뜻함</span>
+            <span class="notion-tag green">온전한</span>
+            <span class="notion-tag green">비로소</span>
+            <span class="notion-tag green">결</span>
+            <span class="notion-tag green">숨 쉬는</span>
+            <span class="notion-tag green">리추얼</span>
+            <span class="notion-tag green">여백</span>
+        </p>
+
+        <h3>금지 어휘 (AVOID)</h3>
+        <p>
+            <span class="notion-tag red"><del>기적의</del></span>
+            <span class="notion-tag red"><del>폭발적</del></span>
+            <span class="notion-tag red"><del>완벽 차단</del></span>
+            <span class="notion-tag red"><del>치료</del></span>
+            <span class="notion-tag red"><del>탈모 방지</del></span>
+        </p>
+        <p style="color: var(--notion-gray); font-size: 13px;">※ 과장된 수식어 및 의약품 오인 표현은 절대 금지합니다.</p>
+
+        <hr>
+
+        <h2>Design System</h2>
+        
+        <h3>Typography</h3>
+        <div class="notion-callout">
+            <div class="notion-callout-text">
+                <strong style="font-family: 'Inter', sans-serif;">Inter</strong> (English Primary)<br>
+                <strong style="font-family: 'Pretendard', sans-serif;">Pretendard</strong> (Korean Primary)
+            </div>
+        </div>
+
+        <h3>Color Palette</h3>
+        <div class="color-gallery">
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #DDE3D0;"></div>
+                <div class="color-info"><strong>Sage Beige</strong><br>#DDE3D0</div>
+            </div>
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #7EC11E;"></div>
+                <div class="color-info"><strong>Lime Green</strong><br>#7EC11E</div>
+            </div>
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #1B3A2D;"></div>
+                <div class="color-info"><strong>Deep Forest</strong><br>#1B3A2D</div>
+            </div>
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #FDFBF7;"></div>
+                <div class="color-info"><strong>Warm White</strong><br>#FDFBF7</div>
+            </div>
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #6B7355;"></div>
+                <div class="color-info"><strong>Olive Gray</strong><br>#6B7355</div>
+            </div>
+            <div class="color-card">
+                <div class="color-fill" style="background-color: #2D2D2D;"></div>
+                <div class="color-info"><strong>Dark Charcoal</strong><br>#2D2D2D</div>
+            </div>
+        </div>
+
+        <br><br>
+    </main>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réal Réal Brand Sheet</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Base Variables */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* -------------------------------------------------------------
+           THEME 1: SAAS DASHBOARD STYLE
+           ------------------------------------------------------------- */
+        body.theme-saas {
+            --bg-color: #FDFBF7;
+            --card-bg: #ffffff;
+            --text-main: #2D2D2D;
+            --text-muted: #6B7355;
+            --border-color: #DDE3D0;
+            --primary-accent: #1B3A2D;
+            --badge-bg: #f2f5ed;
+            
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+        
+        .theme-saas .notion-specific { display: none; }
+        
+        .theme-saas .navbar {
+            background-color: var(--primary-accent);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .theme-saas .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .theme-saas .page-header { margin-bottom: 32px; }
+        .theme-saas .page-title { font-size: 24px; font-weight: 700; margin: 0 0 8px 0; }
+        .theme-saas .page-subtitle { font-size: 14px; color: var(--text-muted); }
+        
+        .theme-saas .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .theme-saas .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        
+        .theme-saas .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .theme-saas .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .theme-saas .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .theme-saas .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--badge-bg);
+            border-radius: 6px;
+            font-size: 12px;
+            margin: 0 4px 8px 0;
+            color: var(--text-muted);
+        }
+        .theme-saas .badge.use { background-color: #eaf5e1; color: #4a7a18; }
+        .theme-saas .badge.avoid { background-color: #fce8e8; color: #c92a2a; text-decoration: line-through; }
+        
+        .theme-saas .color-row { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+        .theme-saas .color-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .theme-saas .color-circle { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-color); }
+        .theme-saas .color-label { font-size: 11px; color: var(--text-muted); }
+        .theme-saas ul { margin: 0; padding-left: 20px; font-size: 14px; }
+        .theme-saas li { margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .theme-saas .grid-2, .theme-saas .grid-3 { display: flex; flex-direction: column; }
+        }
+
+        /* -------------------------------------------------------------
+           THEME 2: NOTION STYLE
+           ------------------------------------------------------------- */
+        body.theme-notion {
+            --bg-color: #ffffff;
+            --text-main: #37352f;
+            --text-muted: #9b9a97;
+            --border-color: #ededed;
+            --callout-bg: #f7f6f3;
+            --green-bg: #e7f3f1;
+            --green-text: #0f7b6c;
+            --red-bg: #fdebec;
+            --red-text: #e255a1;
+            
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .theme-notion .saas-specific { display: none; }
+        
+        .theme-notion .notion-cover {
+            width: 100%;
+            height: 30vh;
+            background: linear-gradient(135deg, #1B3A2D, #6B7355, #DDE3D0);
+        }
+        
+        .theme-notion .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px 10vh 40px;
+            position: relative;
+        }
+        
+        .theme-notion .notion-icon {
+            font-size: 78px;
+            margin-top: -48px;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+        
+        .theme-notion .page-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            letter-spacing: -0.5px;
+        }
+        
+        .theme-notion .page-subtitle {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            background-color: var(--callout-bg);
+            border-radius: 4px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        
+        .theme-notion .card { margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; }
+        .theme-notion .card-header { font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+        .theme-notion .section-title { font-size: 20px; font-weight: 600; margin: 16px 0 8px 0; }
+        
+        .theme-notion .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            margin-right: 4px;
+            background-color: var(--callout-bg);
+        }
+        .theme-notion .badge.use { background-color: var(--green-bg); color: var(--green-text); }
+        .theme-notion .badge.avoid { background-color: var(--red-bg); color: var(--red-text); text-decoration: line-through; }
+        
+        .theme-notion .color-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+        .theme-notion .color-item { border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+        .theme-notion .color-circle { width: 100%; height: 80px; border-radius: 0; border: none; }
+        .theme-notion .color-label { display: block; padding: 8px 12px; font-size: 12px; }
+        
+        .theme-notion ul { padding-left: 24px; }
+        .theme-notion li { margin-bottom: 6px; }
+
+        /* Image Styles */
+        .img-fluid { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); }
+        .theme-notion .logo-img { height: 80px; margin-top: -40px; margin-bottom: 24px; }
+    </style>
+</head>
+<body class="theme-saas">
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🎨 Switch to Notion Theme</button>
+
+    <!-- Theme 1 (SaaS) Specific Navbar -->
+    <nav class="navbar saas-specific">
+        <div style="font-weight:700; font-size:18px; display:flex; align-items:center;">
+            <img src="/Users/hejjoon/Workspace/osdn_codex/.worktrees/brand-sheet-agent-implementation/projects/brand-sheet-agent/work/runs/realreal-acceptance/assets/001-logo-primary.png" alt="Logo" style="height:28px; margin-right:12px;">
+            Réal Réal
+        </div>
+        <div style="display:flex; gap:24px; font-size:14px; align-items:center;">
+            <span>브랜드 홈</span>
+            <span>디자인 에셋</span>
+            <span style="font-weight:600; color:#fff;">브랜드시트(SSOT)</span>
+        </div>
+    </nav>
+
+    <!-- Theme 2 (Notion) Specific Cover -->
+    <div class="notion-cover notion-specific"></div>
+
+    <main class="container">
+        
+        <!-- Theme 2 (Notion) Specific Icon/Logo -->
+        <div class="notion-icon notion-specific">
+            <img src="/Users/hejjoon/Workspace/osdn_codex/.worktrees/brand-sheet-agent-implementation/projects/brand-sheet-agent/work/runs/realreal-acceptance/assets/001-logo-primary.png" alt="Logo" class="logo-img">
+        </div>
+        
+        <header class="page-header">
+            <h1 class="page-title">레알레알 브랜드 가이드라인</h1>
+            <div class="page-subtitle">현재 위치 → 브랜드시트(SSOT) · 2026년 기준 가이드</div>
+        </header>
+
+        <div class="grid-2">
+            <!-- Brand Core Card -->
+            <div class="card">
+                <div class="card-header">Brand Core</div>
+                
+                <div class="section-title">Vision</div>
+                <div style="margin-bottom:16px;">성분이 아니라, 두피 미생물이 자생할 수 있는 근본적인 환경을 복원한다.</div>
+                
+                <div class="section-title">Mission</div>
+                <ul>
+                    <li><strong>두피:</strong> 얼굴보다 얇고 취약한 피부 영역으로 대우</li>
+                    <li><strong>모낭:</strong> 표면 코팅을 배제하고 모낭의 구조적 볼륨 강화</li>
+                    <li><strong>얼굴:</strong> 두피 근막을 견인하여 처진 얼굴선까지 케어</li>
+                </ul>
+            </div>
+
+            <!-- Core Values Card -->
+            <div class="card">
+                <div class="card-header">Core Values</div>
+                
+                <div class="section-title">3대 본질적 약속</div>
+                <div style="margin-top: 16px;">
+                    <div style="margin-bottom: 16px;">
+                        <strong>1. Less Is Natural™</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">인위적인 것을 비워내 자연이 채우게 하는 비움의 미학</div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>2. Head Skinification</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">뿌리-두피-모발을 하나로 통합하여 피부처럼 관리</div>
+                    </div>
+                    <div>
+                        <strong>3. The Aluminum Standard</strong>
+                        <div style="font-size:13px; color:var(--text-muted);">빛과 산소를 차단하는 100% 리사이클링 알루미늄 용기 사용</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Tone & Manner</div>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="section-title">권장 어휘 (USE)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge use">산뜻함</span>
+                        <span class="badge use">온전한</span>
+                        <span class="badge use">비로소</span>
+                        <span class="badge use">결</span>
+                        <span class="badge use">숨 쉬는</span>
+                        <span class="badge use">리추얼</span>
+                        <span class="badge use">여백</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-title">금지 어휘 (AVOID)</div>
+                    <div style="margin-top: 8px;">
+                        <span class="badge avoid">기적의</span>
+                        <span class="badge avoid">폭발적</span>
+                        <span class="badge avoid">완벽 차단</span>
+                        <span class="badge avoid">치료</span>
+                        <span class="badge avoid">탈모 방지</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Brand Assets & Products</div>
+            <div class="grid-2">
+                <div>
+                    <div class="section-title">RoSCa Shampoo (Primary)</div>
+                    <img src="/Users/hejjoon/Workspace/osdn_codex/.worktrees/brand-sheet-agent-implementation/projects/brand-sheet-agent/work/runs/realreal-acceptance/assets/002-product-primary.png" class="img-fluid" alt="Primary Product">
+                </div>
+                <div>
+                    <div class="section-title">RoSCa Head Skin (Secondary)</div>
+                    <img src="/Users/hejjoon/Workspace/osdn_codex/.worktrees/brand-sheet-agent-implementation/projects/brand-sheet-agent/work/runs/realreal-acceptance/assets/003-product-secondary.png" class="img-fluid" alt="Secondary Product">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Design System</div>
+            
+            <div class="grid-3">
+                <div>
+                    <div class="section-title">Color Palette</div>
+                    <div class="color-row">
+                        <div class="color-item"><div class="color-circle" style="background-color:#DDE3D0;"></div><span class="color-label">#DDE3D0</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#7EC11E;"></div><span class="color-label">#7EC11E</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#1B3A2D;"></div><span class="color-label">#1B3A2D</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#FDFBF7;"></div><span class="color-label">#FDFBF7</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#6B7355;"></div><span class="color-label">#6B7355</span></div>
+                        <div class="color-item"><div class="color-circle" style="background-color:#2D2D2D;"></div><span class="color-label">#2D2D2D</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Typography</div>
+                    <div style="font-family:'Inter',sans-serif; font-size:18px; font-weight:600;">Inter (English)</div>
+                    <div style="font-family:'Pretendard',sans-serif; font-size:18px; font-weight:600;">Pretendard (한글)</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.querySelector('.theme-toggle-btn');
+            
+            if (body.classList.contains('theme-saas')) {
+                body.classList.replace('theme-saas', 'theme-notion');
+                btn.innerHTML = '🎨 Switch to SaaS Theme';
+            } else {
+                body.classList.replace('theme-notion', 'theme-saas');
+                btn.innerHTML = '🎨 Switch to Notion Theme';
+            }
+        }
+    </script>
+</body>
+</html>

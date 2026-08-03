@@ -1,6 +1,10 @@
 {
   "version": 1,
   "projects": {
+    "brand-sheet-agent": {
+      "owner": "codex",
+      "other_runtime_policy": "no-touch"
+    },
     "naver_screen_agent": {
       "owner": "antigravity",
       "other_runtime_policy": "no-touch"

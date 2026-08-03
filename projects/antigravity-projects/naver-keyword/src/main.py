@@ -1,3 +1,4 @@
+import os
 import sys
 import pandas as pd
 from rich.console import Console
@@ -62,7 +63,12 @@ def main():
     
     if df_data:
         df = pd.DataFrame(df_data)
-        csv_filename = f"{seed}_golden_keywords.csv"
+        
+        # 파일 저장 경로 설정 (프로젝트 루트의 output-data 폴더)
+        output_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output-data")
+        os.makedirs(output_dir, exist_ok=True)
+        
+        csv_filename = os.path.join(output_dir, f"{seed}_golden_keywords.csv")
         df.to_csv(csv_filename, index=False, encoding="utf-8-sig")
         console.print(f"\n[bold blue]분석 결과가 '{csv_filename}' 파일에 저장되었습니다.")
     else:

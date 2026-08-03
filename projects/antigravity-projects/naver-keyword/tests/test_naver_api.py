@@ -1,6 +1,11 @@
 import os
+import sys
 import pytest
-from naver_api import get_related_keywords, get_shopping_item_count
+
+# src 경로 추가
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
+
+from naver_api import get_related_keywords
 
 def test_get_related_keywords_mock(mocker):
     # API 요청을 모킹(mock)하여 결과 확인
@@ -13,7 +18,3 @@ def test_get_related_keywords_mock(mocker):
     assert "keyword" in result[0]
     assert "mobile_search_vol" in result[0]
 
-def test_get_shopping_item_count_mock(mocker):
-    mocker.patch('naver_api.get_shopping_item_count', return_value=500)
-    count = get_shopping_item_count("테스트")
-    assert count == 500

@@ -4,6 +4,10 @@
     "naver_screen_agent": {
       "owner": "antigravity",
       "other_runtime_policy": "no-touch"
+    },
+    "original-image-agent": {
+      "owner": "codex",
+      "other_runtime_policy": "no-touch"
     }
   }
 }
